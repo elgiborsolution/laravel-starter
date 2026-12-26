@@ -12,6 +12,7 @@ Remove the rows (and packages, see README "Removing a package") this app does no
 
 | App module | Package (composer name) | Docs (installed version) |
 |---|---|---|
+| Shared contracts (envelope, tenancy, payments) | `elgibor-solution/laravel-support` | `vendor/elgibor-solution/laravel-support/README.md` |
 | Auth, roles, permissions | `elgibor-solution/laravel-authentication` | `vendor/elgibor-solution/laravel-authentication/AGENTS.md` |
 | Two-factor login | `elgibor-solution/laravel-2fa` | `vendor/elgibor-solution/laravel-2fa/AGENTS.md` |
 | Accounting / GL | `elgibor-solution/laravel-accounting` | `vendor/elgibor-solution/laravel-accounting/AGENTS.md` |
@@ -40,13 +41,23 @@ commands and events that exist there or in `vendor/<package>/src`.
   routes guarded with `can:`; run `php artisan authentication:sync-permissions` after adding names
   (`php artisan db:seed` / `app:setup` also do it, and re-grant EVERY permission to the role named
   `Administrator` on each run: do not give that role to users who should have less).
-- Tenant from the authenticated user (`users.tenant_id`) / package resolver, never from the `X-Tenant` header or request body.
+- Tenant: ask `app(ElgiborSolution\Support\Tenancy\TenantResolver::class)` (`current()`, `forUser()`, `allows()`),
+  never read `X-Tenant` / a body `tenant_id` yourself. A named tenant is accepted only via the
+  `elgibor.tenant-access` Gate (receives the tenant key string) or, without the Gate, when it equals the user's
+  `tenant_id` (`ELGIBOR_TENANT_USER_ATTRIBUTE`). Jobs, queued listeners and commands have no request user: wrap the
+  work in `runAs($tenantId, fn () => ...)`. Never inject `TenantResolver` into a singleton.
 - Webhooks: verify signature first, unique external reference, repeat = no-op; listeners idempotent.
 - WhatsApp: keep `whatsapp:broadcast-run` scheduled every minute (it also re-dispatches broadcast messages still
   `queued` after `whatsapp.broadcast.stuck_after_minutes`, default 30).
-- Payments: the app writes its own journal in a queued listener on the paid event (no bridge package):
-  `journalByMapping()` with a stable `idempotency_key` from the bank transaction id, outside any outer
-  `DB::transaction`. BRI QRIS: `QrisPaymentPaid`; BNI: `BniBillingPaid`.
+- Payments: the app writes its own journal in ONE queued listener on
+  `ElgiborSolution\Support\Payments\PaymentReceived` (BNI `BniBillingPaid`, BRI `BrivaPaymentPaid` /
+  `QrisPaymentPaid`; no bridge package): `journalByMapping()` with `idempotency_key` = `$payment->idempotencyKey()`,
+  outside any outer `DB::transaction`. Use only the getters (`amount()` is a 2-decimal string, `verified()`,
+  `tenant()`), not `$event->billing` (pattern: `tests/Listeners/MarkOrderPaid.php`). Event matching is by class or
+  interface: string listeners and listeners on an abstract base class never fire.
+- Responses: package API routes answer the legacy shape unless `ELGIBOR_RESPONSE_ENVELOPE=true`
+  (`{status, message, data, errors}`, `meta` for lists). Decide once per app; clients and tests depend on it. App
+  routes that should match can use `ElgiborSolution\Support\Http\ApiResponse`.
 - Posted journals / inventory documents are immutable: correct with `reverse()`.
 - Released migrations are never edited: new migration with `Schema::hasTable` / `hasColumn` guards.
 - Publish-only package migrations (bni, bri, chatwoot, botpress): `php artisan vendor:publish --tag=<pkg>-migrations`
@@ -56,7 +67,11 @@ commands and events that exist there or in `vendor/<package>/src`.
 - Approvals: `approval-flow.default_status_field` is global (`approval_status`, `config/approval-flow.php`): every
   approvable model's table needs an `approval_status` column.
 - Config: package configs are not published (defaults are merged). To change a value, add a config file
-  with only the keys you override (see `config/approval-flow.php`); do not copy the whole package file.
+  with only the keys you override (see `config/approval-flow.php`); do not copy the whole package file. Package
+  routes: `<key>.routes.{enabled,prefix,middleware}` (always keep `prefix` in an override of `routes`). A removed
+  or renamed key / env var throws `LegacyConfigException` at boot: fix it as the message says (package `UPGRADE.md`).
+- New or re-added package: `composer require`, then `php artisan <pkg>:install` (idempotent; publishes config and
+  publish-only migrations, prints next steps; README "Install commands").
 - Never commit secrets (`.env`, `storage/oauth-*.key`, bank keys). Tests generate their own keys.
 
 ## Commands
