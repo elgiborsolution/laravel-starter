@@ -42,6 +42,8 @@ commands and events that exist there or in `vendor/<package>/src`.
   `Administrator` on each run: do not give that role to users who should have less).
 - Tenant from the authenticated user (`users.tenant_id`) / package resolver, never from the `X-Tenant` header or request body.
 - Webhooks: verify signature first, unique external reference, repeat = no-op; listeners idempotent.
+- WhatsApp: keep `whatsapp:broadcast-run` scheduled every minute (it also re-dispatches broadcast messages still
+  `queued` after `whatsapp.broadcast.stuck_after_minutes`, default 30).
 - Payments: the app writes its own journal in a queued listener on the paid event (no bridge package):
   `journalByMapping()` with a stable `idempotency_key` from the bank transaction id, outside any outer
   `DB::transaction`. BRI QRIS: `QrisPaymentPaid`; BNI: `BniBillingPaid`.
@@ -71,5 +73,9 @@ composer test               # SQLite in memory; CI also runs MySQL 8.4 and Postg
 1. Run the full test suite; it must pass. New behaviour has feature tests (403 without ability, other
    tenant, validation, idempotent retry, exact decimals). Use the helpers in `tests/TestCase.php`
    (`userWith([...permissions])`, `as($user, ...)` with a real Passport token).
+   Provider calls and callbacks use the package fakes and builders, never real hosts or hand-rolled signatures
+   (`TestCase` calls `Http::preventStrayRequests()`): `BniFake`/`BniCallback`, `BriFake`/`BriCallback`, `BcaFake`,
+   `WhatsAppFake`/`WhatsAppWebhook`, `GoSendFake`/`GoSendWebhook`, `SendGridFake`/`SendGridWebhook`, `LokiFake`
+   (README "Provider fakes"; patterns in `tests/Feature/Examples/`).
 2. Self-review with `/esol:esol-review`.
 3. No edited released migrations, no float money, no unguarded routes (`tests/Feature/RouteSurfaceTest.php`).

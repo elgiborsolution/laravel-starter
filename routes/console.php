@@ -15,7 +15,8 @@ Schedule::command('approval:metrics-snapshot')->hourly();
 Schedule::command('approval:anchor-audit')->daily();
 Schedule::command('approval:purge-retained')->daily();
 
-// laravel-whatsapp-meta: enqueue due broadcasts (sends run on the queue worker).
+// laravel-whatsapp-meta: enqueue due broadcasts (sends run on the queue worker) and re-dispatch broadcast
+// messages still `queued` after whatsapp.broadcast.stuck_after_minutes (30; lost jobs). Keep it every minute.
 Schedule::command('whatsapp:broadcast-run')->everyMinute();
 
 // laravel-payment-bni: reconcile mirrored billings when BNI_SCHEDULE_ENABLED=true.
