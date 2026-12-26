@@ -2,7 +2,7 @@
 
 <One line: what the app does, who uses it.>
 
-Laravel 12 app built on the elgiborsolution packages, started from `laravel-starter`.
+Laravel 12 (PHP 8.3+) app built on the elgiborsolution packages, started from `laravel-starter`.
 Skills: Claude Code plugin `esol@elgiborsolution` (enabled in `.claude/settings.json`; run `/esol:esol-start`
 first in a new session). `CLAUDE.md` only imports this file: edit here.
 
@@ -38,7 +38,8 @@ commands and events that exist there or in `vendor/<package>/src`.
   `bcadd`, `bccomp`). Never float, `round()`, or `==` on amounts.
 - Permissions: `Module.Resource.Action` (three PascalCase segments) in a config `permissions` key;
   routes guarded with `can:`; run `php artisan authentication:sync-permissions` after adding names
-  (`php artisan db:seed` also does it and gives the Administrator role every permission).
+  (`php artisan db:seed` / `app:setup` also do it, and re-grant EVERY permission to the role named
+  `Administrator` on each run: do not give that role to users who should have less).
 - Tenant from the authenticated user (`users.tenant_id`) / package resolver, never from the `X-Tenant` header or request body.
 - Webhooks: verify signature first, unique external reference, repeat = no-op; listeners idempotent.
 - Payments: the app writes its own journal in a queued listener on the paid event (no bridge package):
@@ -46,9 +47,12 @@ commands and events that exist there or in `vendor/<package>/src`.
   `DB::transaction`. BRI QRIS: `QrisPaymentPaid`; BNI: `BniBillingPaid`.
 - Posted journals / inventory documents are immutable: correct with `reverse()`.
 - Released migrations are never edited: new migration with `Schema::hasTable` / `hasColumn` guards.
-- Publish-only package migrations (bni, bri, chatwoot): `php artisan vendor:publish --tag=<pkg>-migrations`
+- Publish-only package migrations (bni, bri, chatwoot, botpress): `php artisan vendor:publish --tag=<pkg>-migrations`
   after every upgrade (existing files are kept, new ones are copied), then `php artisan migrate`.
-- laravel-botpress: `botpress-migrations` is already published; never re-publish (duplicates break `migrate`).
+- laravel-botpress (>= 2.1.1): `botpress-migrations` publishes fixed filenames, so re-publishing after an upgrade is safe
+  (existing files are kept).
+- Approvals: `approval-flow.default_status_field` is global (`approval_status`, `config/approval-flow.php`): every
+  approvable model's table needs an `approval_status` column.
 - Config: package configs are not published (defaults are merged). To change a value, add a config file
   with only the keys you override (see `config/approval-flow.php`); do not copy the whole package file.
 - Never commit secrets (`.env`, `storage/oauth-*.key`, bank keys). Tests generate their own keys.

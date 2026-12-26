@@ -10,15 +10,16 @@ permissions:
 
 jobs:
   test:
-    name: Tests (${{ matrix.db }})
+    name: Tests (PHP ${{ matrix.php }}, ${{ matrix.db }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { db: sqlite, connection: sqlite, host: '', port: '', database: ':memory:', username: '' }
-          - { db: mysql, connection: mysql, host: 127.0.0.1, port: '3306', database: app, username: root }
-          - { db: pgsql, connection: pgsql, host: 127.0.0.1, port: '5432', database: app, username: postgres }
+          - { php: '8.3', db: sqlite, connection: sqlite, host: '', port: '', database: ':memory:', username: '' }
+          - { php: '8.4', db: sqlite, connection: sqlite, host: '', port: '', database: ':memory:', username: '' }
+          - { php: '8.4', db: mysql, connection: mysql, host: 127.0.0.1, port: '3306', database: app, username: root }
+          - { php: '8.4', db: pgsql, connection: pgsql, host: 127.0.0.1, port: '5432', database: app, username: postgres }
     services:
       mysql:
         image: ${{ matrix.db == 'mysql' && 'mysql:8.4' || '' }}
@@ -47,15 +48,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: ${{ matrix.php }}
           extensions: bcmath, intl, gd, zip, pdo_sqlite, pdo_mysql, pdo_pgsql
           coverage: none
           tools: composer:v2
+      - id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
       - name: Cache Composer packages
         uses: actions/cache@v4
         with:
-          path: ~/.composer/cache/files
-          key: composer-${{ hashFiles('composer.lock') }}
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ matrix.php }}-${{ hashFiles('composer.lock') }}
       - run: composer validate --strict
       # e-solution/laravel-approval-flow comes from a GitHub VCS repository; setup-php passes GITHUB_TOKEN to Composer.
       - run: composer install --prefer-dist --no-interaction --no-progress

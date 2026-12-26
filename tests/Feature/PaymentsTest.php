@@ -14,6 +14,20 @@ use Tests\TestCase;
 
 class PaymentsTest extends TestCase
 {
+    private string $bniPubPath = '';
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->bniPubPath = storage_path('framework/testing/bni-pub-'.getmypid().'.pem');
+    }
+
+    protected function tearDown(): void
+    {
+        @unlink($this->bniPubPath);
+        parent::tearDown();
+    }
+
     private function rsa(): array
     {
         $k = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
@@ -31,7 +45,7 @@ class PaymentsTest extends TestCase
     public function test_bni_qris_signed_callback_marks_bill_paid_once_and_replay_is_noop(): void
     {
         [$priv, $pub] = $this->rsa();
-        $pubPath = storage_path('framework/testing/bni-pub.pem'); // gitignored dir
+        $pubPath = $this->bniPubPath;
         @mkdir(dirname($pubPath), 0777, true);
         file_put_contents($pubPath, $pub);
         $client = ['client_secret' => 'bni-s3cret', 'public_key_path' => $pubPath, 'signature_type' => 1];

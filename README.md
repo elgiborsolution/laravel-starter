@@ -6,7 +6,7 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
 
 ## What's included
 
-- Laravel 12, PHP 8.3+ (CI: 8.4), Passport 13 bearer tokens (`auth:api`).
+- Laravel 12, PHP 8.3 or 8.4 (`config.platform.php` is pinned to 8.3.0 so the lock installs on both; CI runs both), Passport 13 bearer tokens (`auth:api`).
 - `App\Models\User` with `HasApiTokens` + `HasCustomRole`, `roles_id` and a nullable `tenant_id`
   (shared-DB tenant key read by approval-flow and whatsapp-meta).
 - All packages, `^` the current major:
@@ -26,15 +26,16 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
   | `elgibor-solution/laravel-payment-bca` | ^2.2 | outbound SNAP client, no routes |
   | `elgibor-solution/laravel-whatsapp-meta` | ^2.3 | WhatsApp Cloud API + signed webhook |
   | `elgibor-solution/laravel-chatwoot` | ^2.1 | Chatwoot proxy (publish-only migrations) |
-  | `elgibor-solution/laravel-botpress` | ^2.1 | Botpress client (migrations published once) |
+  | `elgibor-solution/laravel-botpress` | ^2.1 | Botpress client (publish-only migrations, fixed filenames) |
   | `elgibor-solution/laravel-delivery-gosend` | ^2.1 | GoSend + signed webhook |
   | `elgibor-solution/laravel-email` | ^2.3 | SendGrid sender + signed event webhook |
   | `elgibor-solution/laravel-loki-logging` | ^2.2 | `loki` log channel, `loki:persist` scheduled |
 
 - Providers are auto-discovered. Package configs are **not** published (package defaults are merged);
-  `config/approval-flow.php` only overrides `default_status_field` (inventory needs `approval_status`).
+  `config/approval-flow.php` only overrides `default_status_field` to `approval_status` (inventory needs it;
+  the setting is global, so every approvable model's table needs an `approval_status` column).
   `config/auth.php` adds the Passport `api` guard, `config/logging.php` adds the `loki` channel,
-  `routes/console.php` schedules `loki:persist` and (when enabled) `bni:reconcile`.
+  `routes/console.php` holds the package schedules (see Production).
 - Published migrations: Passport (`oauth_*`), and the publish-only ones of bni, bri, chatwoot and botpress.
   All other packages load their migrations from `vendor/`.
 - `database/seeders/DatabaseSeeder.php`: syncs every package permission
@@ -50,7 +51,7 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
   Passport keys are generated in memory per test run; nothing secret is committed.
 - `AGENTS.md` (project instructions for coding agents; `CLAUDE.md` imports it) and `.claude/settings.json`
   enabling the `esol@elgiborsolution` Claude Code plugin.
-- GitHub Actions: tests on SQLite, MySQL 8.4 and PostgreSQL 16 (PHP 8.4), `composer validate --strict`,
+- GitHub Actions: tests on SQLite (PHP 8.3 and 8.4), MySQL 8.4 and PostgreSQL 16 (PHP 8.4), `composer validate --strict`,
   `composer audit`.
 
 ## Start a new app from this template
@@ -72,7 +73,7 @@ Then make it yours:
 
 ## Setup
 
-Requirements: PHP 8.3+ with `bcmath`, `intl`, `gd`, `zip`, `pdo_sqlite` / `pdo_mysql` / `pdo_pgsql`; Composer 2.
+Requirements: PHP 8.3 or 8.4 with `bcmath`, `intl`, `gd`, `zip`, `pdo_sqlite` / `pdo_mysql` / `pdo_pgsql`; Composer 2.
 
 ```bash
 composer setup
@@ -94,9 +95,29 @@ curl -s -X POST http://127.0.0.1:8000/api/login -H 'Content-Type: application/js
 After adding permissions to a config `permissions` key (or upgrading packages) run
 `php artisan authentication:sync-permissions` (or `php artisan db:seed`, which also re-grants Administrator).
 
-Production: run `php artisan app:setup` once (or the individual steps), keep `storage/oauth-*.key` out of git
-(or pass `PASSPORT_PRIVATE_KEY` / `PASSPORT_PUBLIC_KEY`), run the scheduler (`php artisan schedule:run` every
-minute) and a queue worker.
+### Production
+
+- `.env`: `APP_ENV=production`, `APP_DEBUG=false`, and an explicit `APP_KEY` (generate it once, keep it in your
+  secret store: losing it makes encrypted data unreadable). With `APP_ENV=production`, `app:setup` refuses to
+  generate `APP_KEY` or Passport keys and exits with an error instead.
+- Passport keys: `PASSPORT_PRIVATE_KEY` / `PASSPORT_PUBLIC_KEY` (PEM contents) or both `storage/oauth-private.key`
+  and `storage/oauth-public.key` (never in git).
+- Run `php artisan app:setup` **before** `php artisan config:cache`, or export `ADMIN_*` as real environment
+  variables: the seeder reads them with `env()`, which returns null once the config is cached.
+- Run the scheduler (`php artisan schedule:run` every minute) and a queue worker. `routes/console.php` schedules:
+
+  | Command | When | Package |
+  |---|---|---|
+  | `loki:persist` | every minute | loki-logging |
+  | `approval:process-outbox --batch=50 --recover` | every minute | approval-flow |
+  | `approval:check-sla` | every 5 minutes | approval-flow |
+  | `approval:metrics-snapshot` | hourly | approval-flow |
+  | `approval:anchor-audit`, `approval:purge-retained` | daily | approval-flow |
+  | `whatsapp:broadcast-run` | every minute | whatsapp-meta |
+  | `bni:reconcile` | `BNI_SCHEDULE_CRON` when `BNI_SCHEDULE_ENABLED=true` | payment-bni |
+  | `advanced-reports:run-schedules` | every minute (registered by the package itself) | report-builder |
+
+  Remove the lines of packages you remove.
 
 ## Tests
 
@@ -127,7 +148,7 @@ permissions), `as($user, 'GET', 'api/...')` (request with a real Passport token)
 3. Published migrations (bni, bri, chatwoot, botpress): delete them only if they never ran in a shared
    environment; otherwise keep them, or add a new migration that drops the tables.
 4. Remove its block from `.env.example`, its row from `AGENTS.md`, and any wiring listed above
-   (`config/approval-flow.php`, `loki` channel / `loki:persist`, `bni:reconcile` in `routes/console.php`).
+   (`config/approval-flow.php`, `loki` channel, its schedule lines in `routes/console.php`).
 5. `composer test`.
 
 | Package | Namespace / routes in tests |
@@ -152,14 +173,14 @@ Package constraints are `^` the current major, so `composer update` takes minor 
 
 ```bash
 composer update
-php artisan vendor:publish --tag=bni-migrations --tag=bri-migrations --tag=chatwoot-migrations   # new publish-only migrations; existing files are kept
+php artisan vendor:publish --tag=bni-migrations --tag=bri-migrations --tag=chatwoot-migrations --tag=botpress-migrations   # new publish-only migrations; existing files are kept
 php artisan migrate
 php artisan authentication:sync-permissions
 composer test
 ```
 
-Commit `composer.lock` only when the suite passes. Never re-publish `botpress-migrations` (duplicates break
-`migrate`). A new major (or Laravel 13) is a deliberate change: read each package's CHANGELOG "Upgrading"
+Commit `composer.lock` only when the suite passes. (botpress >= 2.1.1 publishes fixed filenames, so
+re-publishing it is safe.) A new major (or Laravel 13) is a deliberate change: read each package's CHANGELOG "Upgrading"
 section, bump the constraint, and run the tests on all three databases (CI does).
 
 ## License

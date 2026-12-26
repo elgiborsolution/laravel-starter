@@ -53,4 +53,17 @@ class SetupSeederTest extends TestCase
         $this->expectExceptionMessage('at least 12 characters');
         $this->seed();
     }
+
+    public function test_app_setup_in_production_refuses_to_generate_app_key_or_passport_keys(): void
+    {
+        $this->app['env'] = 'production';
+        $this->app->useStoragePath(sys_get_temp_dir().'/app-setup-'.getmypid()); // no oauth-*.key files here
+
+        config(['app.key' => null]);
+        $this->artisan('app:setup')->expectsOutputToContain('APP_KEY is not set')->assertExitCode(1);
+
+        config(['app.key' => 'base64:'.base64_encode(random_bytes(32)), 'passport.private_key' => null, 'passport.public_key' => null]);
+        $this->artisan('app:setup')->expectsOutputToContain('Passport keys missing')->assertExitCode(1);
+        $this->assertFileDoesNotExist(storage_path('oauth-private.key'));
+    }
 }

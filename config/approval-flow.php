@@ -3,7 +3,8 @@
 // Overrides only; every other key comes from the package default (mergeConfigFrom).
 // Full reference: vendor/e-solution/laravel-approval-flow/config/approval-flow.php
 return [
-    // laravel-inventory documents keep their approval state in `approval_status`
-    // (checked by `php artisan inventory:approval:validate`). Package default: 'status_txt'.
+    // Global: EloquentStateDriver writes the approval state to this column on EVERY approvable model,
+    // so each approvable table (inventory documents and your own) needs an `approval_status` column.
+    // Inventory requires this name (`php artisan inventory:approval:validate`). Package default: 'status_txt'.
     'default_status_field' => 'approval_status',
 ];
