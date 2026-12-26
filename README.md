@@ -137,7 +137,30 @@ incomplete (`whereEncrypted` is MySQL-only). On PostgreSQL the same encryption t
 
 `tests/TestCase.php` helpers: `userWith(['Module.Resource.Action', ...])` (user with a role holding exactly those
 permissions), `as($user, 'GET', 'api/...')` (request with a real Passport token). Test-only tables live in
-`tests/database/migrations`.
+`tests/database/migrations`. `TestCase::setUp()` calls `Http::preventStrayRequests()`: a test that would reach a real
+host fails instead.
+
+### Provider fakes
+
+Never hit a real provider host or hand-roll signatures in app tests: each integration ships a fake (outbound calls,
+real package code runs) and a builder for its signed inbound requests. All of them throw outside the `testing` env.
+
+| Integration | Outbound fake | Inbound builder (`->send($this)`, `->toRequest()`) |
+|---|---|---|
+| BNI | `ESolution\BNIPayment\Testing\BniFake::fake()` | `BniCallback::vaPaid($billing)`, `qrisPaid($billing)` |
+| BRI | `ESolution\BriPayments\Testing\BriFake::fake()`, `BriFake::client()` | `BriCallback::brivaPaid($log)`, `qrisPaid($log)` |
+| BCA (outbound only) | `ESolution\BCAPayment\Testing\BcaFake::fake()` | — |
+| WhatsApp | `ESolution\WhatsApp\Testing\WhatsAppFake::fake()` | `WhatsAppWebhook::delivered($message)`, `inboundText(...)` |
+| GoSend | `ESolution\GoSend\Testing\GoSendFake::fake()` | `GoSendWebhook::delivered($delivery)`, ... |
+| Email (SendGrid) | `ESolution\LaravelEmail\Testing\SendGridFake::fake()` | `SendGridWebhook::bounce($recipient)`, ... |
+| Loki | `ESolution\LaravelLokiLogging\Testing\LokiFake::fake()` → `assertLogged()` | — |
+
+Factories: `WhatsappAccount::factory()`, `WhatsappMessage::factory()`, `GoSendDelivery::factory()`,
+`EmailTemplate::factory()`, `Broadcast::factory()`, `BroadcastRecipient::factory()`. Copy the pattern from
+`tests/Feature/Examples/` (paid callback → app listener, WhatsApp send + delivered webhook, email send + webhook,
+GoSend booking + webhook, Loki `assertLogged`); the full API is in each package's README "Testing" / AGENTS.md.
+Rejection tests: `->withSecret('wrong')` / `->unsigned()` (WhatsApp), `->withToken('wrong')` / `->withoutToken()`
+(GoSend), `->withInvalidSignature()` / `->unsigned()` (SendGrid), or tamper the `toRequest()` body (BNI/BRI).
 
 ## Removing a package
 

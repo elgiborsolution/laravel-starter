@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2749f756c84bd46428c56fbd3ba7343d",
+    "content-hash": "5e3f2f932340b345dd74d6a88fda8592",
     "packages": [
         {
             "name": "brick/math",
@@ -1175,16 +1175,16 @@
         },
         {
             "name": "elgibor-solution/laravel-delivery-gosend",
-            "version": "2.1.0",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-delivery-gosend.git",
-                "reference": "f4208529909e35308fcde9a688ce641ebaa6e0bd"
+                "reference": "09ce2fff518e3dea9e04a09c4ef0631009169dcb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-delivery-gosend/zipball/f4208529909e35308fcde9a688ce641ebaa6e0bd",
-                "reference": "f4208529909e35308fcde9a688ce641ebaa6e0bd",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-delivery-gosend/zipball/09ce2fff518e3dea9e04a09c4ef0631009169dcb",
+                "reference": "09ce2fff518e3dea9e04a09c4ef0631009169dcb",
                 "shasum": ""
             },
             "require": {
@@ -1240,21 +1240,21 @@
                 "issues": "https://github.com/elgiborsolution/laravel-delivery-gosend/issues",
                 "source": "https://github.com/elgiborsolution/laravel-delivery-gosend"
             },
-            "time": "2026-12-26T09:43:13+00:00",
-            "published-time": "2026-12-26T09:47:25+00:00"
+            "time": "2026-12-26T11:14:01+00:00",
+            "published-time": "2026-12-26T11:17:52+00:00"
         },
         {
             "name": "elgibor-solution/laravel-email",
-            "version": "2.3.0",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-email.git",
-                "reference": "98e6fc0b8bf529f42be6e2f9f147425764a4594c"
+                "reference": "9ea7d5e04f8674c3dbbe089f39bd216a7d154559"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-email/zipball/98e6fc0b8bf529f42be6e2f9f147425764a4594c",
-                "reference": "98e6fc0b8bf529f42be6e2f9f147425764a4594c",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-email/zipball/9ea7d5e04f8674c3dbbe089f39bd216a7d154559",
+                "reference": "9ea7d5e04f8674c3dbbe089f39bd216a7d154559",
                 "shasum": ""
             },
             "require": {
@@ -1298,10 +1298,10 @@
             "description": "Laravel package for multi-provider broadcast email with SendGrid, templates, events tracking, suppression list, and anti-spam optimizations.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-email/issues",
-                "source": "https://github.com/elgiborsolution/laravel-email/tree/2.3.0"
+                "source": "https://github.com/elgiborsolution/laravel-email/tree/2.4.0"
             },
-            "time": "2026-12-26T09:43:16+00:00",
-            "published-time": "2026-12-26T09:47:26+00:00"
+            "time": "2026-12-26T11:14:04+00:00",
+            "published-time": "2026-12-26T11:17:54+00:00"
         },
         {
             "name": "elgibor-solution/laravel-form-builder",
@@ -1446,16 +1446,16 @@
         },
         {
             "name": "elgibor-solution/laravel-loki-logging",
-            "version": "2.2.1",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-loki-logging.git",
-                "reference": "9877c906d25ba933a8743b2b540b0c35def6542a"
+                "reference": "2a470c130aeec17b3d083725bf95deb58e1e5b5a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-loki-logging/zipball/9877c906d25ba933a8743b2b540b0c35def6542a",
-                "reference": "9877c906d25ba933a8743b2b540b0c35def6542a",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-loki-logging/zipball/2a470c130aeec17b3d083725bf95deb58e1e5b5a",
+                "reference": "2a470c130aeec17b3d083725bf95deb58e1e5b5a",
                 "shasum": ""
             },
             "require": {
@@ -1508,23 +1508,23 @@
             ],
             "description": "Logging to Loki for Laravel",
             "support": {
-                "source": "https://github.com/elgiborsolution/laravel-loki-logging/tree/2.2.1"
+                "source": "https://github.com/elgiborsolution/laravel-loki-logging/tree/2.3.0"
             },
-            "time": "2026-12-26T10:48:35+00:00",
-            "published-time": "2026-12-26T10:52:38+00:00"
+            "time": "2026-12-26T11:14:07+00:00",
+            "published-time": "2026-12-26T11:17:56+00:00"
         },
         {
             "name": "elgibor-solution/laravel-payment-bca",
-            "version": "2.2.2",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-payment-bca.git",
-                "reference": "bea2bf4c2df6bfae325f21e46f7012f427284f2f"
+                "reference": "4937f924feb9f11f2edce900e126d9a6ce8b6b90"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bca/zipball/bea2bf4c2df6bfae325f21e46f7012f427284f2f",
-                "reference": "bea2bf4c2df6bfae325f21e46f7012f427284f2f",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bca/zipball/4937f924feb9f11f2edce900e126d9a6ce8b6b90",
+                "reference": "4937f924feb9f11f2edce900e126d9a6ce8b6b90",
                 "shasum": ""
             },
             "require": {
@@ -1565,23 +1565,23 @@
             "description": "Laravel package for BCA OpenAPI Virtual Account (Inquiry, Payment Flag, Status) with caching and signatures.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-payment-bca/issues",
-                "source": "https://github.com/elgiborsolution/laravel-payment-bca/tree/2.2.2"
+                "source": "https://github.com/elgiborsolution/laravel-payment-bca/tree/2.3.0"
             },
-            "time": "2026-12-26T09:29:31+00:00",
-            "published-time": "2026-12-26T09:34:02+00:00"
+            "time": "2026-12-26T11:25:48+00:00",
+            "published-time": "2026-12-26T11:29:38+00:00"
         },
         {
             "name": "elgibor-solution/laravel-payment-bni",
-            "version": "2.3.1",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-payment-bni.git",
-                "reference": "1947c9ecc203c8c54cbddb18cc7d8f22c714c288"
+                "reference": "4b54d8ef8cf62eb9ec55142a1a1c3e1076eef003"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bni/zipball/1947c9ecc203c8c54cbddb18cc7d8f22c714c288",
-                "reference": "1947c9ecc203c8c54cbddb18cc7d8f22c714c288",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bni/zipball/4b54d8ef8cf62eb9ec55142a1a1c3e1076eef003",
+                "reference": "4b54d8ef8cf62eb9ec55142a1a1c3e1076eef003",
                 "shasum": ""
             },
             "require": {
@@ -1626,23 +1626,23 @@
             "description": "Laravel package for BNI eCollection (VA) & QRIS with auditing, granular errors, tests & OpenAPI spec.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-payment-bni/issues",
-                "source": "https://github.com/elgiborsolution/laravel-payment-bni/tree/2.3.1"
+                "source": "https://github.com/elgiborsolution/laravel-payment-bni/tree/2.4.0"
             },
-            "time": "2026-12-26T10:25:44+00:00",
-            "published-time": "2026-12-26T10:29:15+00:00"
+            "time": "2026-12-26T11:25:52+00:00",
+            "published-time": "2026-12-26T11:29:40+00:00"
         },
         {
             "name": "elgibor-solution/laravel-payment-bri",
-            "version": "3.3.0",
+            "version": "3.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-payment-bri.git",
-                "reference": "fee08cd35b7c6476d7d904379773a6b7725a274c"
+                "reference": "b72d88fcd03e4d9e9ca6a3410c5a3b93c0a6b47a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bri/zipball/fee08cd35b7c6476d7d904379773a6b7725a274c",
-                "reference": "fee08cd35b7c6476d7d904379773a6b7725a274c",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bri/zipball/b72d88fcd03e4d9e9ca6a3410c5a3b93c0a6b47a",
+                "reference": "b72d88fcd03e4d9e9ca6a3410c5a3b93c0a6b47a",
                 "shasum": ""
             },
             "require": {
@@ -1686,10 +1686,10 @@
             "description": "Laravel package for Bank BRI payments: QRIS MPM Dynamic (SNAP) + BRIVA Virtual Account (Non-SNAP) with push notification handlers.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-payment-bri/issues",
-                "source": "https://github.com/elgiborsolution/laravel-payment-bri/tree/3.3.0"
+                "source": "https://github.com/elgiborsolution/laravel-payment-bri/tree/3.4.0"
             },
-            "time": "2026-12-26T09:43:10+00:00",
-            "published-time": "2026-12-26T09:47:23+00:00"
+            "time": "2026-12-26T11:25:56+00:00",
+            "published-time": "2026-12-26T11:29:42+00:00"
         },
         {
             "name": "elgibor-solution/laravel-report-builder",
@@ -1777,16 +1777,16 @@
         },
         {
             "name": "elgibor-solution/laravel-whatsapp-meta",
-            "version": "2.3.0",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-whatsapp.git",
-                "reference": "943f8a528d96168c21cae7d374e04f11ca88f94b"
+                "reference": "9c49b626e3139226896c884ae66c4827208d5765"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-whatsapp/zipball/943f8a528d96168c21cae7d374e04f11ca88f94b",
-                "reference": "943f8a528d96168c21cae7d374e04f11ca88f94b",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-whatsapp/zipball/9c49b626e3139226896c884ae66c4827208d5765",
+                "reference": "9c49b626e3139226896c884ae66c4827208d5765",
                 "shasum": ""
             },
             "require": {
@@ -1826,10 +1826,10 @@
             "description": "Laravel package for Meta WhatsApp Business Cloud API: templates CRUD, sending messages, multi-account, broadcasts, webhooks.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-whatsapp/issues",
-                "source": "https://github.com/elgiborsolution/laravel-whatsapp/tree/2.3.0"
+                "source": "https://github.com/elgiborsolution/laravel-whatsapp/tree/2.4.0"
             },
-            "time": "2026-12-26T09:43:19+00:00",
-            "published-time": "2026-12-26T09:47:28+00:00"
+            "time": "2026-12-26T11:13:58+00:00",
+            "published-time": "2026-12-26T11:17:50+00:00"
         },
         {
             "name": "ezyang/htmlpurifier",

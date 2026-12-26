@@ -8,6 +8,7 @@ use ElgiborSolution\Authentication\Models\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Laravel\Passport\ClientRepository;
 
@@ -30,6 +31,9 @@ abstract class TestCase extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // No test reaches a real provider: use the package fakes (BniFake, WhatsAppFake, ...) or Http::fake().
+        Http::preventStrayRequests();
 
         // Throwaway Passport keys: never read from storage/ or .env, never committed.
         if (! self::$passportKeys) {
