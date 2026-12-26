@@ -2,11 +2,12 @@
 
 namespace Tests\Feature;
 
+use ElgiborSolution\Support\Payments\PaymentReceived;
 use ESolution\BNIPayment\Events\BniBillingPaid;
 use ESolution\BNIPayment\Models\BniBilling;
 use ESolution\BNIPayment\Testing\BniCallback;
 use ESolution\BNIPayment\Testing\BniFake;
-use ESolution\BriPayments\Events\BrivaPaymentNotified;
+use ESolution\BriPayments\Events\BrivaPaymentPaid;
 use ESolution\BriPayments\Models\BriVaPaymentLog;
 use ESolution\BriPayments\Testing\BriCallback;
 use ESolution\BriPayments\Testing\BriFake;
@@ -42,6 +43,9 @@ class PaymentsTest extends TestCase
 
         $paid->send($this)->assertOk(); // redelivery
         Event::assertDispatchedTimes(BniBillingPaid::class, 1);
+        Event::assertDispatched(BniBillingPaid::class, fn (PaymentReceived $p) => $p->provider() === 'bni'
+            && $p->channel() === 'qris' && $p->amount() === '15000.00' && $p->tenant() === 't1' && $p->verified()
+            && $p->idempotencyKey() === 'bni:qris:t1:INV-1');
         $this->assertEquals($paidAt, $bill->fresh()->paid_at);
         $this->assertSame(1, DB::table('bni_callback_logs')->count());
     }
@@ -50,7 +54,7 @@ class PaymentsTest extends TestCase
     {
         BriFake::fake();
         $bill = BriVaPaymentLog::create(['tenant_id' => null, 'bri_va_number' => '   777770000000000001', 'amount' => '50000.00', 'status' => 'WAITING_PAYMENT']);
-        Event::fake([BrivaPaymentNotified::class]);
+        Event::fake([BrivaPaymentPaid::class]);
         $paid = BriCallback::brivaPaid($bill);
 
         [$method, $uri, $body, $headers] = $paid->toRequest();
@@ -63,7 +67,10 @@ class PaymentsTest extends TestCase
 
         $paid->send($this)->assertOk()->assertJson(['responseCode' => '2003400']); // redelivery
         $this->assertEquals($paidAt, $bill->fresh()->paid_at);
-        Event::assertDispatchedTimes(BrivaPaymentNotified::class, 1);
+        Event::assertDispatchedTimes(BrivaPaymentPaid::class, 1);
+        Event::assertDispatched(BrivaPaymentPaid::class, fn (PaymentReceived $p) => $p->provider() === 'bri'
+            && $p->channel() === 'va' && $p->amount() === '50000.00' && $p->tenant() === null && $p->verified()
+            && str_starts_with($p->idempotencyKey(), 'bri:va::777770000000000001'));
         $this->assertSame(1, DB::table('bri_payment_notifications')->count());
     }
 

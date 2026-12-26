@@ -11,27 +11,29 @@
     "license": "Apache-2.0",
     "require": {
         "php": "^8.3",
-        "e-solution/laravel-approval-flow": "^1.2",
-        "elgibor-solution/laravel-2fa": "^2.2",
-        "elgibor-solution/laravel-accounting": "^3.3",
-        "elgibor-solution/laravel-authentication": "^2.2",
-        "elgibor-solution/laravel-botpress": "^2.1",
-        "elgibor-solution/laravel-chatwoot": "^2.1",
-        "elgibor-solution/laravel-database-encryption": "^2.1",
-        "elgibor-solution/laravel-delivery-gosend": "^2.2",
-        "elgibor-solution/laravel-email": "^2.4",
-        "elgibor-solution/laravel-form-builder": "^2.2",
-        "elgibor-solution/laravel-inventory": "^4.3",
-        "elgibor-solution/laravel-loki-logging": "^2.3",
-        "elgibor-solution/laravel-payment-bca": "^2.3",
-        "elgibor-solution/laravel-payment-bni": "^2.4",
-        "elgibor-solution/laravel-payment-bri": "^3.4",
-        "elgibor-solution/laravel-report-builder": "^2.2",
-        "elgibor-solution/laravel-whatsapp-meta": "^2.4",
+        "e-solution/laravel-approval-flow": "^2.0",
+        "elgibor-solution/laravel-2fa": "^2.3",
+        "elgibor-solution/laravel-accounting": "^4.0",
+        "elgibor-solution/laravel-authentication": "^3.0",
+        "elgibor-solution/laravel-botpress": "^3.0",
+        "elgibor-solution/laravel-chatwoot": "^3.0",
+        "elgibor-solution/laravel-database-encryption": "^3.0",
+        "elgibor-solution/laravel-delivery-gosend": "^3.0",
+        "elgibor-solution/laravel-email": "^3.0",
+        "elgibor-solution/laravel-form-builder": "^3.0",
+        "elgibor-solution/laravel-inventory": "^4.4",
+        "elgibor-solution/laravel-loki-logging": "^3.0",
+        "elgibor-solution/laravel-payment-bca": "^2.4",
+        "elgibor-solution/laravel-payment-bni": "^3.0",
+        "elgibor-solution/laravel-payment-bri": "^4.0",
+        "elgibor-solution/laravel-report-builder": "^3.0",
+        "elgibor-solution/laravel-support": "^1.1",
+        "elgibor-solution/laravel-whatsapp-meta": "^3.0",
         "laravel/framework": "^12.0",
         "laravel/passport": "^13",
         "laravel/tinker": "^2.10.1",
-        "maatwebsite/excel": "^3.1"
+        "maatwebsite/excel": "^3.1",
+        "nesbot/carbon": "^3.17"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -104,12 +106,5 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true,
-    "repositories": [
-        {
-            "name": "approval-flow",
-            "type": "vcs",
-            "url": "https://github.com/elgiborsolution/laravel-approval-flow"
-        }
-    ]
+    "prefer-stable": true
 }

@@ -101,7 +101,7 @@ class GoSendEmailLokiTest extends TestCase
 
     public function test_loki_push_to_faked_endpoint_and_failure_does_not_break_request(): void
     {
-        config(['l3.loki.server' => 'https://loki.test/', 'l3.loki.username' => 'u', 'l3.loki.password' => 'loki-pass',
+        config(['loki.loki.server' => 'https://loki.test/', 'loki.loki.username' => 'u', 'loki.loki.password' => 'loki-pass',
             'logging.channels.loki' => ['driver' => 'monolog', 'handler' => L3Logger::class]]);
         $loki = LokiFake::fake(); // batch_size 1: every record is pushed at once
 

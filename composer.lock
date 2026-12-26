@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5e3f2f932340b345dd74d6a88fda8592",
+    "content-hash": "0008a358116479f696d2cf0099ccf8a2",
     "packages": [
         {
             "name": "brick/math",
@@ -675,19 +675,20 @@
         },
         {
             "name": "e-solution/laravel-approval-flow",
-            "version": "1.2.2",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-approval-flow.git",
-                "reference": "ec85bee3bb2b9ab9dbb6b648a37a6673c68cf25e"
+                "reference": "45fd1b7e2a8fa1d6493fbc35e16e7c9ca85d05d1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-approval-flow/zipball/ec85bee3bb2b9ab9dbb6b648a37a6673c68cf25e",
-                "reference": "ec85bee3bb2b9ab9dbb6b648a37a6673c68cf25e",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-approval-flow/zipball/45fd1b7e2a8fa1d6493fbc35e16e7c9ca85d05d1",
+                "reference": "45fd1b7e2a8fa1d6493fbc35e16e7c9ca85d05d1",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-bcmath": "*",
                 "illuminate/contracts": "^12.0|^13.0",
                 "illuminate/database": "^12.0|^13.0",
@@ -697,6 +698,7 @@
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "laravel/pint": "^1.25",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
@@ -714,25 +716,7 @@
                     "ESolution\\ApprovalFlow\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "ESolution\\ApprovalFlow\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "format": [
-                    "pint"
-                ],
-                "openapi": [
-                    "php tools/openapi.php"
-                ],
-                "openapi:check": [
-                    "php tools/openapi.php --check"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "Apache-2.0"
             ],
@@ -745,10 +729,11 @@
                 "workflow"
             ],
             "support": {
-                "source": "https://github.com/elgiborsolution/laravel-approval-flow/tree/1.2.2",
-                "issues": "https://github.com/elgiborsolution/laravel-approval-flow/issues"
+                "issues": "https://github.com/elgiborsolution/laravel-approval-flow/issues",
+                "source": "https://github.com/elgiborsolution/laravel-approval-flow/tree/2.0.0"
             },
-            "time": "2026-12-26T10:48:25+00:00"
+            "time": "2026-12-26T16:32:17+00:00",
+            "published-time": "2026-12-26T16:32:27+00:00"
         },
         {
             "name": "egulias/email-validator",
@@ -820,19 +805,20 @@
         },
         {
             "name": "elgibor-solution/laravel-2fa",
-            "version": "2.2.0",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-2fa.git",
-                "reference": "5ea7441e52290498c8b8b994ee8030667b38cfa6"
+                "reference": "e926ddd36b689f33a17ccadb46a022d28955fe7c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-2fa/zipball/5ea7441e52290498c8b8b994ee8030667b38cfa6",
-                "reference": "5ea7441e52290498c8b8b994ee8030667b38cfa6",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-2fa/zipball/e926ddd36b689f33a17ccadb46a022d28955fe7c",
+                "reference": "e926ddd36b689f33a17ccadb46a022d28955fe7c",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-json": "*",
                 "illuminate/mail": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
@@ -840,6 +826,7 @@
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
             },
@@ -871,32 +858,35 @@
             "description": "Two-Factor Authentication package for Laravel supporting Google Authenticator (TOTP) and self-generated codes via SMS/WhatsApp/Email.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-2fa/issues",
-                "source": "https://github.com/elgiborsolution/laravel-2fa/tree/2.2.0"
+                "source": "https://github.com/elgiborsolution/laravel-2fa/tree/2.3.0"
             },
-            "time": "2026-12-26T09:48:41+00:00",
-            "published-time": "2026-12-26T09:52:41+00:00"
+            "time": "2026-12-26T16:38:22+00:00",
+            "published-time": "2026-12-26T16:38:44+00:00"
         },
         {
             "name": "elgibor-solution/laravel-accounting",
-            "version": "3.3.1",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-accounting.git",
-                "reference": "1ac3652abd388f61e6929c252934899e5cafe801"
+                "reference": "fe3f3339a840ce1c8c0223dd155d658b4628a014"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-accounting/zipball/1ac3652abd388f61e6929c252934899e5cafe801",
-                "reference": "1ac3652abd388f61e6929c252934899e5cafe801",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-accounting/zipball/fe3f3339a840ce1c8c0223dd155d658b4628a014",
+                "reference": "fe3f3339a840ce1c8c0223dd155d658b4628a014",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-bcmath": "*",
                 "laravel/framework": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.25",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.5|^12.0"
             },
@@ -932,33 +922,35 @@
             "description": "Enterprise-grade accounting engine for Laravel applications.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-accounting/issues",
-                "source": "https://github.com/elgiborsolution/laravel-accounting/tree/3.3.1"
+                "source": "https://github.com/elgiborsolution/laravel-accounting/tree/4.0.0"
             },
-            "time": "2026-12-26T10:48:22+00:00",
-            "published-time": "2026-12-26T10:52:31+00:00"
+            "time": "2026-12-26T16:38:46+00:00",
+            "published-time": "2026-12-26T16:38:54+00:00"
         },
         {
             "name": "elgibor-solution/laravel-authentication",
-            "version": "v2.2.1",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-auth.git",
-                "reference": "9516c7b073a559d77bebe498d87e5fcb6d6d9b57"
+                "reference": "340f8b9a639ac566f2b8d38dbc873517939249c3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-auth/zipball/9516c7b073a559d77bebe498d87e5fcb6d6d9b57",
-                "reference": "9516c7b073a559d77bebe498d87e5fcb6d6d9b57",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-auth/zipball/340f8b9a639ac566f2b8d38dbc873517939249c3",
+                "reference": "340f8b9a639ac566f2b8d38dbc873517939249c3",
                 "shasum": ""
             },
             "require": {
-                "laravel/framework": "^11.0|^12.0|^13.0",
+                "elgibor-solution/laravel-support": "^1.1",
+                "laravel/framework": "^12.0|^13.0",
                 "laravel/passport": "^12.0|^13.0",
                 "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
                 "elgibor-solution/laravel-2fa": "dev-main",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
             },
@@ -991,34 +983,36 @@
             "description": "A standalone authentication package using Laravel Passport and Spatie Permission.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-auth/issues",
-                "source": "https://github.com/elgiborsolution/laravel-auth/tree/v2.2.1"
+                "source": "https://github.com/elgiborsolution/laravel-auth/tree/v3.0.0"
             },
-            "time": "2026-12-26T10:48:28+00:00",
-            "published-time": "2026-12-26T10:52:35+00:00"
+            "time": "2026-12-26T16:38:30+00:00",
+            "published-time": "2026-12-26T16:38:45+00:00"
         },
         {
             "name": "elgibor-solution/laravel-botpress",
-            "version": "2.1.1",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-botpress.git",
-                "reference": "30d15ef37fd99b86b870a16b8d76bebf224d9d7d"
+                "reference": "3cbe5a86f4a4e3ba0dabe947461030d3fb08f681"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-botpress/zipball/30d15ef37fd99b86b870a16b8d76bebf224d9d7d",
-                "reference": "30d15ef37fd99b86b870a16b8d76bebf224d9d7d",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-botpress/zipball/3cbe5a86f4a4e3ba0dabe947461030d3fb08f681",
+                "reference": "3cbe5a86f4a4e3ba0dabe947461030d3fb08f681",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/routing": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
             },
@@ -1054,34 +1048,36 @@
             ],
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-botpress/issues",
-                "source": "https://github.com/elgiborsolution/laravel-botpress/tree/2.1.1"
+                "source": "https://github.com/elgiborsolution/laravel-botpress/tree/3.0.0"
             },
-            "time": "2026-12-26T10:25:41+00:00",
-            "published-time": "2026-12-26T10:29:14+00:00"
+            "time": "2026-12-26T16:33:54+00:00",
+            "published-time": "2026-12-26T16:34:01+00:00"
         },
         {
             "name": "elgibor-solution/laravel-chatwoot",
-            "version": "2.1.0",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-chatwoot.git",
-                "reference": "5831b70da595fc42a7e5ef3a2f0922fceb0fda22"
+                "reference": "49a2be40559f15eb84af0da59855461900e61676"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-chatwoot/zipball/5831b70da595fc42a7e5ef3a2f0922fceb0fda22",
-                "reference": "5831b70da595fc42a7e5ef3a2f0922fceb0fda22",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-chatwoot/zipball/49a2be40559f15eb84af0da59855461900e61676",
+                "reference": "49a2be40559f15eb84af0da59855461900e61676",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "illuminate/auth": "^12.0|^13.0",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.5|^12.0"
             },
@@ -1111,34 +1107,36 @@
             "description": "Laravel API bridge to chatwoot engine with matching paths and responses.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-chatwoot/issues",
-                "source": "https://github.com/elgiborsolution/laravel-chatwoot/tree/2.1.0"
+                "source": "https://github.com/elgiborsolution/laravel-chatwoot/tree/3.0.0"
             },
-            "time": "2026-12-26T09:43:03+00:00",
-            "published-time": "2026-12-26T09:47:19+00:00"
+            "time": "2026-12-26T16:33:46+00:00",
+            "published-time": "2026-12-26T16:33:53+00:00"
         },
         {
             "name": "elgibor-solution/laravel-database-encryption",
-            "version": "2.1.1",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-database-encryption.git",
-                "reference": "f0ed09e23cd7c2df558a3a998f9ebf934f273e5b"
+                "reference": "65ec975ca5277f1b341e9db0b48c35c31126fb3f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-database-encryption/zipball/f0ed09e23cd7c2df558a3a998f9ebf934f273e5b",
-                "reference": "f0ed09e23cd7c2df558a3a998f9ebf934f273e5b",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-database-encryption/zipball/65ec975ca5277f1b341e9db0b48c35c31126fb3f",
+                "reference": "65ec975ca5277f1b341e9db0b48c35c31126fb3f",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "illuminate/console": "^12.0|^13.0",
                 "illuminate/contracts": "^12.0|^13.0",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
                 "illuminate/validation": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.5|^12.0"
             },
@@ -1168,35 +1166,37 @@
             "description": "Auto Encrypt and Decrypt Database through Eloquent",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-database-encryption/issues",
-                "source": "https://github.com/elgiborsolution/laravel-database-encryption/tree/2.1.1"
+                "source": "https://github.com/elgiborsolution/laravel-database-encryption/tree/3.0.0"
             },
-            "time": "2026-12-26T10:48:31+00:00",
-            "published-time": "2026-12-26T10:52:36+00:00"
+            "time": "2026-12-26T16:38:38+00:00",
+            "published-time": "2026-12-26T16:38:45+00:00"
         },
         {
             "name": "elgibor-solution/laravel-delivery-gosend",
-            "version": "2.2.0",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-delivery-gosend.git",
-                "reference": "09ce2fff518e3dea9e04a09c4ef0631009169dcb"
+                "reference": "a05cbe03c15f75e8be041fffb23b3549300a9360"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-delivery-gosend/zipball/09ce2fff518e3dea9e04a09c4ef0631009169dcb",
-                "reference": "09ce2fff518e3dea9e04a09c4ef0631009169dcb",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-delivery-gosend/zipball/a05cbe03c15f75e8be041fffb23b3549300a9360",
+                "reference": "a05cbe03c15f75e8be041fffb23b3549300a9360",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "guzzlehttp/guzzle": "^7.8",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/events": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "pestphp/pest": "^3.0|^4.0",
                 "pestphp/pest-plugin-laravel": "^3.0|^4.0"
@@ -1240,35 +1240,37 @@
                 "issues": "https://github.com/elgiborsolution/laravel-delivery-gosend/issues",
                 "source": "https://github.com/elgiborsolution/laravel-delivery-gosend"
             },
-            "time": "2026-12-26T11:14:01+00:00",
-            "published-time": "2026-12-26T11:17:52+00:00"
+            "time": "2026-12-26T16:32:54+00:00",
+            "published-time": "2026-12-26T16:33:02+00:00"
         },
         {
             "name": "elgibor-solution/laravel-email",
-            "version": "2.4.0",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-email.git",
-                "reference": "9ea7d5e04f8674c3dbbe089f39bd216a7d154559"
+                "reference": "86218648fee2822131d1c150feb7bb8ebfdaed6a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-email/zipball/9ea7d5e04f8674c3dbbe089f39bd216a7d154559",
-                "reference": "9ea7d5e04f8674c3dbbe089f39bd216a7d154559",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-email/zipball/86218648fee2822131d1c150feb7bb8ebfdaed6a",
+                "reference": "86218648fee2822131d1c150feb7bb8ebfdaed6a",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-openssl": "*",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/queue": "^12.0|^13.0",
                 "illuminate/routing": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2",
+                "php": "^8.3",
                 "sendgrid/sendgrid": "^8.1"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.5|^12.0"
             },
@@ -1298,26 +1300,27 @@
             "description": "Laravel package for multi-provider broadcast email with SendGrid, templates, events tracking, suppression list, and anti-spam optimizations.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-email/issues",
-                "source": "https://github.com/elgiborsolution/laravel-email/tree/2.4.0"
+                "source": "https://github.com/elgiborsolution/laravel-email/tree/3.0.0"
             },
-            "time": "2026-12-26T11:14:04+00:00",
-            "published-time": "2026-12-26T11:17:54+00:00"
+            "time": "2026-12-26T16:33:03+00:00",
+            "published-time": "2026-12-26T16:33:10+00:00"
         },
         {
             "name": "elgibor-solution/laravel-form-builder",
-            "version": "2.2.1",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-form-builder.git",
-                "reference": "a90a673ba5ce529a4cffde8fe05c3d147e58e5b4"
+                "reference": "9b4c1ddb48f1f974362db06c97d108e4c8770bd7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-form-builder/zipball/a90a673ba5ce529a4cffde8fe05c3d147e58e5b4",
-                "reference": "a90a673ba5ce529a4cffde8fe05c3d147e58e5b4",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-form-builder/zipball/9b4c1ddb48f1f974362db06c97d108e4c8770bd7",
+                "reference": "9b4c1ddb48f1f974362db06c97d108e4c8770bd7",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "illuminate/auth": "^12.0|^13.0",
                 "illuminate/cache": "^12.0|^13.0",
                 "illuminate/console": "^12.0|^13.0",
@@ -1327,10 +1330,11 @@
                 "illuminate/routing": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
                 "illuminate/validation": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.5|^12.0"
             },
@@ -1357,31 +1361,32 @@
             "description": "A Laravel package for managing form builder resources.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-form-builder/issues",
-                "source": "https://github.com/elgiborsolution/laravel-form-builder/tree/2.2.1"
+                "source": "https://github.com/elgiborsolution/laravel-form-builder/tree/3.0.0"
             },
-            "time": "2026-12-26T10:48:40+00:00",
-            "published-time": "2026-12-26T10:52:42+00:00"
+            "time": "2026-12-26T16:32:31+00:00",
+            "published-time": "2026-12-26T16:32:49+00:00"
         },
         {
             "name": "elgibor-solution/laravel-inventory",
-            "version": "4.3.2",
+            "version": "4.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-inventory.git",
-                "reference": "6f90178c7b4c5c898338b4c1f88235835bb13515"
+                "reference": "64a30f575810b3cc5cc42ed5139099b77abef517"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-inventory/zipball/6f90178c7b4c5c898338b4c1f88235835bb13515",
-                "reference": "6f90178c7b4c5c898338b4c1f88235835bb13515",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-inventory/zipball/64a30f575810b3cc5cc42ed5139099b77abef517",
+                "reference": "64a30f575810b3cc5cc42ed5139099b77abef517",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-bcmath": "*",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/events": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "replace": {
                 "elgibor-solution/laravel-inventory-asset": "*",
@@ -1439,35 +1444,37 @@
             "description": "Extensible inventory core with scoped stock, costing, tracking, workflow, and reservations for Laravel.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-inventory/issues",
-                "source": "https://github.com/elgiborsolution/laravel-inventory/tree/4.3.2"
+                "source": "https://github.com/elgiborsolution/laravel-inventory/tree/4.4.0"
             },
-            "time": "2026-12-26T07:47:30+00:00",
-            "published-time": "2026-12-26T07:49:04+00:00"
+            "time": "2026-12-26T16:53:29+00:00",
+            "published-time": "2026-12-26T16:53:37+00:00"
         },
         {
             "name": "elgibor-solution/laravel-loki-logging",
-            "version": "2.3.0",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-loki-logging.git",
-                "reference": "2a470c130aeec17b3d083725bf95deb58e1e5b5a"
+                "reference": "faf87260cb1efe93360e4417b728eb3895730355"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-loki-logging/zipball/2a470c130aeec17b3d083725bf95deb58e1e5b5a",
-                "reference": "2a470c130aeec17b3d083725bf95deb58e1e5b5a",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-loki-logging/zipball/faf87260cb1efe93360e4417b728eb3895730355",
+                "reference": "faf87260cb1efe93360e4417b728eb3895730355",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-json": "*",
                 "guzzlehttp/guzzle": "^7.8",
                 "illuminate/console": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
                 "monolog/monolog": "^3.5",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
             },
@@ -1508,34 +1515,36 @@
             ],
             "description": "Logging to Loki for Laravel",
             "support": {
-                "source": "https://github.com/elgiborsolution/laravel-loki-logging/tree/2.3.0"
+                "source": "https://github.com/elgiborsolution/laravel-loki-logging/tree/3.0.0"
             },
-            "time": "2026-12-26T11:14:07+00:00",
-            "published-time": "2026-12-26T11:17:56+00:00"
+            "time": "2026-12-26T16:34:03+00:00",
+            "published-time": "2026-12-26T16:34:23+00:00"
         },
         {
             "name": "elgibor-solution/laravel-payment-bca",
-            "version": "2.3.0",
+            "version": "2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-payment-bca.git",
-                "reference": "4937f924feb9f11f2edce900e126d9a6ce8b6b90"
+                "reference": "8090ea499671f4e74664d9a151ad8d65e49130e2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bca/zipball/4937f924feb9f11f2edce900e126d9a6ce8b6b90",
-                "reference": "4937f924feb9f11f2edce900e126d9a6ce8b6b90",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bca/zipball/8090ea499671f4e74664d9a151ad8d65e49130e2",
+                "reference": "8090ea499671f4e74664d9a151ad8d65e49130e2",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-openssl": "*",
                 "illuminate/cache": "^12.0|^13.0",
                 "illuminate/contracts": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
             },
@@ -1565,26 +1574,27 @@
             "description": "Laravel package for BCA OpenAPI Virtual Account (Inquiry, Payment Flag, Status) with caching and signatures.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-payment-bca/issues",
-                "source": "https://github.com/elgiborsolution/laravel-payment-bca/tree/2.3.0"
+                "source": "https://github.com/elgiborsolution/laravel-payment-bca/tree/2.4.0"
             },
-            "time": "2026-12-26T11:25:48+00:00",
-            "published-time": "2026-12-26T11:29:38+00:00"
+            "time": "2026-12-26T16:33:23+00:00",
+            "published-time": "2026-12-26T16:33:30+00:00"
         },
         {
             "name": "elgibor-solution/laravel-payment-bni",
-            "version": "2.4.0",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-payment-bni.git",
-                "reference": "4b54d8ef8cf62eb9ec55142a1a1c3e1076eef003"
+                "reference": "4fb0bd8164f84ebba8e3bb1420fb7a5c00a5aa4b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bni/zipball/4b54d8ef8cf62eb9ec55142a1a1c3e1076eef003",
-                "reference": "4b54d8ef8cf62eb9ec55142a1a1c3e1076eef003",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bni/zipball/4fb0bd8164f84ebba8e3bb1420fb7a5c00a5aa4b",
+                "reference": "4fb0bd8164f84ebba8e3bb1420fb7a5c00a5aa4b",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-bcmath": "*",
                 "ext-json": "*",
                 "ext-openssl": "*",
@@ -1593,10 +1603,11 @@
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
             },
@@ -1626,26 +1637,27 @@
             "description": "Laravel package for BNI eCollection (VA) & QRIS with auditing, granular errors, tests & OpenAPI spec.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-payment-bni/issues",
-                "source": "https://github.com/elgiborsolution/laravel-payment-bni/tree/2.4.0"
+                "source": "https://github.com/elgiborsolution/laravel-payment-bni/tree/3.0.0"
             },
-            "time": "2026-12-26T11:25:52+00:00",
-            "published-time": "2026-12-26T11:29:40+00:00"
+            "time": "2026-12-26T16:33:31+00:00",
+            "published-time": "2026-12-26T16:33:53+00:00"
         },
         {
             "name": "elgibor-solution/laravel-payment-bri",
-            "version": "3.4.0",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-payment-bri.git",
-                "reference": "b72d88fcd03e4d9e9ca6a3410c5a3b93c0a6b47a"
+                "reference": "04d2e459a41cef90a6b91a47d70395b98f36ce97"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bri/zipball/b72d88fcd03e4d9e9ca6a3410c5a3b93c0a6b47a",
-                "reference": "b72d88fcd03e4d9e9ca6a3410c5a3b93c0a6b47a",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-payment-bri/zipball/04d2e459a41cef90a6b91a47d70395b98f36ce97",
+                "reference": "04d2e459a41cef90a6b91a47d70395b98f36ce97",
                 "shasum": ""
             },
             "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "ext-bcmath": "*",
                 "ext-openssl": "*",
                 "guzzlehttp/guzzle": "^7.9",
@@ -1653,10 +1665,11 @@
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
             },
@@ -1686,39 +1699,41 @@
             "description": "Laravel package for Bank BRI payments: QRIS MPM Dynamic (SNAP) + BRIVA Virtual Account (Non-SNAP) with push notification handlers.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-payment-bri/issues",
-                "source": "https://github.com/elgiborsolution/laravel-payment-bri/tree/3.4.0"
+                "source": "https://github.com/elgiborsolution/laravel-payment-bri/tree/4.0.0"
             },
-            "time": "2026-12-26T11:25:56+00:00",
-            "published-time": "2026-12-26T11:29:42+00:00"
+            "time": "2026-12-26T16:33:39+00:00",
+            "published-time": "2026-12-26T16:33:56+00:00"
         },
         {
             "name": "elgibor-solution/laravel-report-builder",
-            "version": "2.2.2",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-report-builder.git",
-                "reference": "d8a804182e6f07ec82191754183f203eaf3166eb"
+                "reference": "9b7aa09331ee654b866fda9007b07b41131bf8a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-report-builder/zipball/d8a804182e6f07ec82191754183f203eaf3166eb",
-                "reference": "d8a804182e6f07ec82191754183f203eaf3166eb",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-report-builder/zipball/9b7aa09331ee654b866fda9007b07b41131bf8a0",
+                "reference": "9b7aa09331ee654b866fda9007b07b41131bf8a0",
                 "shasum": ""
             },
             "require": {
                 "dragonmantank/cron-expression": "^3.0|^4.0",
+                "elgibor-solution/laravel-support": "^1.1",
                 "illuminate/console": "^12.0|^13.0",
                 "illuminate/contracts": "^12.0|^13.0",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
                 "illuminate/view": "^12.0|^13.0",
-                "php": "^8.2",
+                "php": "^8.3",
                 "symfony/expression-language": "^6.0|^7.0"
             },
             "require-dev": {
                 "barryvdh/laravel-dompdf": "^2.0|^3.0",
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "maatwebsite/excel": "^3.1",
                 "orchestra/testbench": "^10.0|^11.0",
                 "pestphp/pest": "^3.8|^4.0",
@@ -1770,35 +1785,109 @@
             ],
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-report-builder/issues",
-                "source": "https://github.com/elgiborsolution/laravel-report-builder/tree/2.2.2"
+                "source": "https://github.com/elgiborsolution/laravel-report-builder/tree/3.0.0"
             },
-            "time": "2026-12-26T10:48:37+00:00",
-            "published-time": "2026-12-26T10:52:40+00:00"
+            "time": "2026-12-26T16:32:35+00:00",
+            "published-time": "2026-12-26T16:32:53+00:00"
         },
         {
-            "name": "elgibor-solution/laravel-whatsapp-meta",
-            "version": "2.4.0",
+            "name": "elgibor-solution/laravel-support",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/elgiborsolution/laravel-whatsapp.git",
-                "reference": "9c49b626e3139226896c884ae66c4827208d5765"
+                "url": "https://github.com/elgiborsolution/laravel-support.git",
+                "reference": "c6c93cfa662282541e112e46d026da6cb5671f66"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-whatsapp/zipball/9c49b626e3139226896c884ae66c4827208d5765",
-                "reference": "9c49b626e3139226896c884ae66c4827208d5765",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-support/zipball/c6c93cfa662282541e112e46d026da6cb5671f66",
+                "reference": "c6c93cfa662282541e112e46d026da6cb5671f66",
                 "shasum": ""
             },
             "require": {
+                "illuminate/auth": "^12.0|^13.0",
+                "illuminate/console": "^12.0|^13.0",
+                "illuminate/contracts": "^12.0|^13.0",
+                "illuminate/database": "^12.0|^13.0",
+                "illuminate/http": "^12.0|^13.0",
+                "illuminate/pagination": "^12.0|^13.0",
+                "illuminate/routing": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
+                "illuminate/validation": "^12.0|^13.0",
+                "php": "^8.3"
+            },
+            "conflict": {
+                "dedoc/scramble": "<0.13"
+            },
+            "require-dev": {
+                "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
+                "orchestra/testbench": "^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "bin": [
+                "bin/esol-lint"
+            ],
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "ElgiborSolution\\Support\\SupportServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "ElgiborSolution\\Support\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "description": "Shared contracts for Elgibor Laravel packages: JSON API envelope, package-scoped exception rendering, standard route groups, tenant resolver, payment event contract, install-command helpers and CI lints.",
+            "keywords": [
+                "api-response",
+                "elgibor",
+                "laravel",
+                "tenancy"
+            ],
+            "support": {
+                "issues": "https://github.com/elgiborsolution/laravel-support/issues",
+                "source": "https://github.com/elgiborsolution/laravel-support/tree/1.1.0"
+            },
+            "time": "2026-12-26T15:46:14+00:00",
+            "published-time": "2026-12-26T16:23:02+00:00"
+        },
+        {
+            "name": "elgibor-solution/laravel-whatsapp-meta",
+            "version": "3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/elgiborsolution/laravel-whatsapp.git",
+                "reference": "0983576aea83995bc77abd36e443b6b9c57e8329"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-whatsapp/zipball/0983576aea83995bc77abd36e443b6b9c57e8329",
+                "reference": "0983576aea83995bc77abd36e443b6b9c57e8329",
+                "shasum": ""
+            },
+            "require": {
+                "elgibor-solution/laravel-support": "^1.1",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/http": "^12.0|^13.0",
                 "illuminate/queue": "^12.0|^13.0",
                 "illuminate/routing": "^12.0|^13.0",
                 "illuminate/support": "^12.0|^13.0",
-                "php": "^8.2"
+                "php": "^8.3"
             },
             "require-dev": {
                 "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
                 "mockery/mockery": "^1.6",
                 "orchestra/testbench": "^10.0|^11.0",
                 "phpunit/phpunit": "^11.0|^12.0"
@@ -1826,10 +1915,10 @@
             "description": "Laravel package for Meta WhatsApp Business Cloud API: templates CRUD, sending messages, multi-account, broadcasts, webhooks.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-whatsapp/issues",
-                "source": "https://github.com/elgiborsolution/laravel-whatsapp/tree/2.4.0"
+                "source": "https://github.com/elgiborsolution/laravel-whatsapp/tree/3.0.0"
             },
-            "time": "2026-12-26T11:13:58+00:00",
-            "published-time": "2026-12-26T11:17:50+00:00"
+            "time": "2026-12-26T16:33:11+00:00",
+            "published-time": "2026-12-26T16:33:31+00:00"
         },
         {
             "name": "ezyang/htmlpurifier",
@@ -2105,22 +2194,22 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.19.1",
+            "version": "7.19.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
+                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
-                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/aa93127dc199759e92aaba876cea19f9d1631fd7",
+                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.8",
+                "guzzlehttp/promises": "^2.6.5",
+                "guzzlehttp/psr7": "^2.13.9",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -2213,7 +2302,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.2"
             },
             "funding": [
                 {
@@ -2229,21 +2318,21 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-17T00:46:39+00:00",
-            "published-time": "2026-12-17T00:47:48+00:00"
+            "time": "2026-12-26T16:10:38+00:00",
+            "published-time": "2026-12-26T16:11:24+00:00"
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.3",
+            "version": "2.6.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "3cecfccb76385ca591302f0b1ee66f57e1b63652"
+                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/3cecfccb76385ca591302f0b1ee66f57e1b63652",
-                "reference": "3cecfccb76385ca591302f0b1ee66f57e1b63652",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/293a170c8f93052adda4a6b96d56f50e434fa36e",
+                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e",
                 "shasum": ""
             },
             "require": {
@@ -2298,7 +2387,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.3"
+                "source": "https://github.com/guzzle/promises/tree/2.6.5"
             },
             "funding": [
                 {
@@ -2314,21 +2403,21 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-25T19:48:14+00:00",
-            "published-time": "2026-12-25T19:49:24+00:00"
+            "time": "2026-12-26T16:04:05+00:00",
+            "published-time": "2026-12-26T16:04:31+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.8",
+            "version": "2.13.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
-                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/028e99fa327daac5d032c42c70d2f2c3eee69886",
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886",
                 "shasum": ""
             },
             "require": {
@@ -2418,7 +2507,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.9"
             },
             "funding": [
                 {
@@ -2434,8 +2523,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:17:28+00:00",
-            "published-time": "2026-12-15T23:18:08+00:00"
+            "time": "2026-12-26T16:05:29+00:00",
+            "published-time": "2026-12-26T16:06:01+00:00"
         },
         {
             "name": "guzzlehttp/uri-template",
@@ -4186,16 +4275,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.16.1",
+            "version": "3.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766"
+                "reference": "05dde16e4a413e72ac500454b4890fb5e4c27057"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/c4507bf22f272f3d632e77322a5e17a86f1de766",
-                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/05dde16e4a413e72ac500454b4890fb5e4c27057",
+                "reference": "05dde16e4a413e72ac500454b4890fb5e4c27057",
                 "shasum": ""
             },
             "require": {
@@ -4284,8 +4373,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-21T21:25:25+00:00",
-            "published-time": "2026-12-21T21:38:54+00:00"
+            "time": "2026-12-26T11:48:04+00:00",
+            "published-time": "2026-12-26T11:58:22+00:00"
         },
         {
             "name": "nette/schema",

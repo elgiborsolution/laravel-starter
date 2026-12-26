@@ -2,22 +2,26 @@
 
 namespace Tests\Listeners;
 
-use ESolution\BNIPayment\Events\BniBillingPaid;
+use ElgiborSolution\Support\Payments\PaymentReceived;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\DB;
 
-/** Stand-in for an app listener: queued, idempotent on the bank's transaction reference. */
+/**
+ * Stand-in for an app listener: one queued listener for every bank (BNI/BRI paid events implement
+ * PaymentReceived), idempotent on idempotencyKey(). Use only the getters: they are plain values captured when
+ * the bill settled, so a queued run never re-reads package models.
+ */
 class MarkOrderPaid implements ShouldQueue
 {
     public static int $runs = 0;
 
-    public function handle(BniBillingPaid $event): void
+    public function handle(PaymentReceived $payment): void
     {
         self::$runs++;
-        DB::table('test_orders')->where('invoice_no', $event->billing->trx_id)->whereNull('paid_at')->update([
-            'paid_amount' => $event->billing->payment_amount,
-            'paid_reference' => $event->billing->payment_ntb,
-            'paid_at' => now(),
+        DB::table('test_orders')->where('invoice_no', $payment->reference())->whereNull('paid_at')->update([
+            'paid_amount' => $payment->amount(),
+            'paid_reference' => $payment->idempotencyKey(), // unique: a redelivered event cannot pay twice
+            'paid_at' => $payment->paidAt(),
         ]);
     }
 }
