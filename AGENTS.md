@@ -1,0 +1,71 @@
+# <App name>
+
+<One line: what the app does, who uses it.>
+
+Laravel 12 app built on the elgiborsolution packages, started from `laravel-starter`.
+Skills: Claude Code plugin `esol@elgiborsolution` (enabled in `.claude/settings.json`; run `/esol:esol-start`
+first in a new session). `CLAUDE.md` only imports this file: edit here.
+
+## Modules → packages
+
+Remove the rows (and packages, see README "Removing a package") this app does not use; add the app's own modules.
+
+| App module | Package (composer name) | Docs (installed version) |
+|---|---|---|
+| Auth, roles, permissions | `elgibor-solution/laravel-authentication` | `vendor/elgibor-solution/laravel-authentication/AGENTS.md` |
+| Two-factor login | `elgibor-solution/laravel-2fa` | `vendor/elgibor-solution/laravel-2fa/AGENTS.md` |
+| Accounting / GL | `elgibor-solution/laravel-accounting` | `vendor/elgibor-solution/laravel-accounting/AGENTS.md` |
+| Inventory | `elgibor-solution/laravel-inventory` | `vendor/elgibor-solution/laravel-inventory/AGENTS.md` |
+| Approvals | `e-solution/laravel-approval-flow` | `vendor/e-solution/laravel-approval-flow/AGENTS.md` |
+| Payments BNI / BRI / BCA | `elgibor-solution/laravel-payment-bni` / `-bri` / `-bca` | `vendor/elgibor-solution/laravel-payment-*/AGENTS.md` |
+| Reports | `elgibor-solution/laravel-report-builder` | `vendor/elgibor-solution/laravel-report-builder/AGENTS.md` |
+| Data sources / generated CRUD | `elgibor-solution/laravel-form-builder` | `vendor/elgibor-solution/laravel-form-builder/AGENTS.md` |
+| Encrypted columns | `elgibor-solution/laravel-database-encryption` | `vendor/elgibor-solution/laravel-database-encryption/AGENTS.md` |
+| WhatsApp | `elgibor-solution/laravel-whatsapp-meta` | `vendor/elgibor-solution/laravel-whatsapp-meta/AGENTS.md` |
+| Chatwoot / Botpress | `elgibor-solution/laravel-chatwoot` / `-botpress` | `vendor/elgibor-solution/laravel-chatwoot/AGENTS.md`, `.../laravel-botpress/AGENTS.md` |
+| Delivery (GoSend) | `elgibor-solution/laravel-delivery-gosend` | `vendor/elgibor-solution/laravel-delivery-gosend/AGENTS.md` |
+| Email (SendGrid) | `elgibor-solution/laravel-email` | `vendor/elgibor-solution/laravel-email/AGENTS.md` |
+| Logging (Loki) | `elgibor-solution/laravel-loki-logging` | `vendor/elgibor-solution/laravel-loki-logging/AGENTS.md` |
+| <App module> | app code (`app/<Module>`) | — |
+
+Read the package `AGENTS.md` before using its API, and `vendor/<package>/docs/openapi.json` for package routes
+(request/response shapes, required ability in `x-permission`) instead of guessing. Use only classes, methods, config keys,
+commands and events that exist there or in `vendor/<package>/src`.
+
+## Rules
+
+- Money and quantities: DB `decimal`, PHP bcmath numeric strings (`Money` / `Decimal` helpers,
+  `bcadd`, `bccomp`). Never float, `round()`, or `==` on amounts.
+- Permissions: `Module.Resource.Action` (three PascalCase segments) in a config `permissions` key;
+  routes guarded with `can:`; run `php artisan authentication:sync-permissions` after adding names
+  (`php artisan db:seed` also does it and gives the Administrator role every permission).
+- Tenant from the authenticated user (`users.tenant_id`) / package resolver, never from the `X-Tenant` header or request body.
+- Webhooks: verify signature first, unique external reference, repeat = no-op; listeners idempotent.
+- Payments: the app writes its own journal in a queued listener on the paid event (no bridge package):
+  `journalByMapping()` with a stable `idempotency_key` from the bank transaction id, outside any outer
+  `DB::transaction`. BRI QRIS: `QrisPaymentPaid`; BNI: `BniBillingPaid`.
+- Posted journals / inventory documents are immutable: correct with `reverse()`.
+- Released migrations are never edited: new migration with `Schema::hasTable` / `hasColumn` guards.
+- Publish-only package migrations (bni, bri, chatwoot): `php artisan vendor:publish --tag=<pkg>-migrations`
+  after every upgrade (existing files are kept, new ones are copied), then `php artisan migrate`.
+- laravel-botpress: `botpress-migrations` is already published; never re-publish (duplicates break `migrate`).
+- Config: package configs are not published (defaults are merged). To change a value, add a config file
+  with only the keys you override (see `config/approval-flow.php`); do not copy the whole package file.
+- Never commit secrets (`.env`, `storage/oauth-*.key`, bank keys). Tests generate their own keys.
+
+## Commands
+
+```bash
+composer setup              # first run: .env, APP_KEY, migrate, Passport keys + client, permissions, admin
+php artisan migrate
+php artisan authentication:sync-permissions
+composer test               # SQLite in memory; CI also runs MySQL 8.4 and PostgreSQL 16
+```
+
+## Before opening a PR
+
+1. Run the full test suite; it must pass. New behaviour has feature tests (403 without ability, other
+   tenant, validation, idempotent retry, exact decimals). Use the helpers in `tests/TestCase.php`
+   (`userWith([...permissions])`, `as($user, ...)` with a real Passport token).
+2. Self-review with `/esol:esol-review`.
+3. No edited released migrations, no float money, no unguarded routes (`tests/Feature/RouteSurfaceTest.php`).

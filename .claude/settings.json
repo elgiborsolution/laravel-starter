@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "elgiborsolution": {
+      "source": {
+        "source": "github",
+        "repo": "elgiborsolution/claude-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "esol@elgiborsolution": true
+  }
+}

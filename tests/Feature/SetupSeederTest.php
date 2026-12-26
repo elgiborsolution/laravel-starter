@@ -1,0 +1,56 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use ElgiborSolution\Authentication\Models\Permission;
+use ElgiborSolution\Authentication\Models\Role;
+use Tests\TestCase;
+
+/** DatabaseSeeder (run by `composer setup` / `php artisan app:setup`): permissions, Administrator role, admin user. */
+class SetupSeederTest extends TestCase
+{
+    private const ENV = ['ADMIN_EMAIL' => 'admin@example.test', 'ADMIN_PASSWORD' => 'first-password-123'];
+
+    protected function tearDown(): void
+    {
+        foreach (array_keys(self::ENV) as $k) {
+            unset($_SERVER[$k], $_ENV[$k]);
+        }
+        parent::tearDown();
+    }
+
+    public function test_seeder_is_idempotent_and_admin_can_use_package_routes(): void
+    {
+        $_SERVER = self::ENV + $_SERVER;
+        $this->seed();
+        $permissions = Permission::count();
+        $this->assertGreaterThan(50, $permissions, 'package permissions were not synced');
+        $this->assertContains('Accounting.Journals.Reverse', Permission::pluck('name')->all());
+
+        // Re-run with a different password: nothing duplicated, password untouched.
+        $_SERVER['ADMIN_PASSWORD'] = 'second-password-456';
+        $this->seed();
+        $this->assertSame($permissions, Permission::count());
+        $this->assertSame(1, Role::where('role_name', 'Administrator')->count());
+        $admin = User::where('email', 'admin@example.test')->sole();
+        $this->assertSame($permissions, $admin->role->permissions()->count());
+
+        $token = $this->postJson('api/login', ['email' => 'admin@example.test', 'password' => 'first-password-123'])->assertOk()->json('token');
+        $this->assertIsString($token);
+        $this->app['auth']->forgetGuards();
+        $this->getJson('api/accounting/accounts', ['Authorization' => "Bearer $token"])->assertOk();
+    }
+
+    public function test_seeder_skips_admin_without_env_and_rejects_short_password(): void
+    {
+        $_SERVER['ADMIN_EMAIL'] = $_SERVER['ADMIN_PASSWORD'] = ''; // shadow any local .env values
+        $this->seed();
+        $this->assertSame(0, User::count());
+
+        $_SERVER['ADMIN_EMAIL'] = 'admin@example.test';
+        $_SERVER['ADMIN_PASSWORD'] = 'short';
+        $this->expectExceptionMessage('at least 12 characters');
+        $this->seed();
+    }
+}
