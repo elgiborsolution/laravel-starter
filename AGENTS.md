@@ -12,7 +12,7 @@ Remove the rows (and packages, see README "Removing a package") this app does no
 
 | App module | Package (composer name) | Docs (installed version) |
 |---|---|---|
-| Shared contracts (envelope, tenancy, payments) | `elgibor-solution/laravel-support` | `vendor/elgibor-solution/laravel-support/AGENTS.md` |
+| Shared contracts (envelope, tenancy, payments) | `elgibor-solution/laravel-support` | `vendor/elgibor-solution/laravel-support/README.md` |
 | Auth, roles, permissions | `elgibor-solution/laravel-authentication` | `vendor/elgibor-solution/laravel-authentication/AGENTS.md` |
 | Two-factor login | `elgibor-solution/laravel-2fa` | `vendor/elgibor-solution/laravel-2fa/AGENTS.md` |
 | Accounting / GL | `elgibor-solution/laravel-accounting` | `vendor/elgibor-solution/laravel-accounting/AGENTS.md` |
