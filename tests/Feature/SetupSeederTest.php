@@ -3,11 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use ElgiborSolution\Authentication\Models\MenuItem;
 use ElgiborSolution\Authentication\Models\Permission;
 use ElgiborSolution\Authentication\Models\Role;
 use Tests\TestCase;
 
-/** DatabaseSeeder (run by `composer setup` / `php artisan app:setup`): permissions, Administrator role, admin user. */
+/** DatabaseSeeder (run by `composer setup` / `php artisan app:setup`): permissions, menu, Administrator role, admin user. */
 class SetupSeederTest extends TestCase
 {
     private const ENV = ['ADMIN_EMAIL' => 'admin@example.test', 'ADMIN_PASSWORD' => 'first-password-123'];
@@ -27,6 +28,7 @@ class SetupSeederTest extends TestCase
         $permissions = Permission::count();
         $this->assertGreaterThan(50, $permissions, 'package permissions were not synced');
         $this->assertContains('Accounting.Journals.Reverse', Permission::pluck('name')->all());
+        $this->assertTrue(MenuItem::whereNull('tenant_id')->where('key', 'settings.roles')->exists(), 'config menu was not synced');
 
         // Re-run with a different password: nothing duplicated, password untouched.
         $_SERVER['ADMIN_PASSWORD'] = 'second-password-456';

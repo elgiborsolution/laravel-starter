@@ -12,8 +12,10 @@ Remove the rows (and packages, see README "Removing a package") this app does no
 
 | App module | Package (composer name) | Docs (installed version) |
 |---|---|---|
-| Shared contracts (envelope, tenancy, payments) | `elgibor-solution/laravel-support` | `vendor/elgibor-solution/laravel-support/README.md` |
-| Auth, roles, permissions | `elgibor-solution/laravel-authentication` | `vendor/elgibor-solution/laravel-authentication/AGENTS.md` |
+| Shared contracts (envelope, tenancy, payments, `Sequence` numbers) | `elgibor-solution/laravel-support` | `vendor/elgibor-solution/laravel-support/README.md` |
+| Auth, roles, permissions, menu | `elgibor-solution/laravel-authentication` | `vendor/elgibor-solution/laravel-authentication/AGENTS.md` |
+| File uploads / attachments | `elgibor-solution/laravel-attachments` | `vendor/elgibor-solution/laravel-attachments/README.md` |
+| Invoice / receipt / quotation print | `elgibor-solution/laravel-documents` | `vendor/elgibor-solution/laravel-documents/README.md` |
 | Two-factor login | `elgibor-solution/laravel-2fa` | `vendor/elgibor-solution/laravel-2fa/AGENTS.md` |
 | Accounting / GL | `elgibor-solution/laravel-accounting` | `vendor/elgibor-solution/laravel-accounting/AGENTS.md` |
 | Inventory | `elgibor-solution/laravel-inventory` | `vendor/elgibor-solution/laravel-inventory/AGENTS.md` |
@@ -46,6 +48,22 @@ commands and events that exist there or in `vendor/<package>/src`.
   `elgibor.tenant-access` Gate (receives the tenant key string) or, without the Gate, when it equals the user's
   `tenant_id` (`ELGIBOR_TENANT_USER_ATTRIBUTE`). Jobs, queued listeners and commands have no request user: wrap the
   work in `runAs($tenantId, fn () => ...)`. Never inject `TenantResolver` into a singleton.
+- Document numbers: `ElgiborSolution\Support\Numbering\Sequence::next('INV/{YEAR}/{MONTH}/{SEQ:4}', date: $date)` inside
+  the `DB::transaction` that saves the record (gapless, per tenant; jobs inside `runAs()`). Never `max()+1`, `count()+1`
+  or a hand-made counter table. Inventory documents: enable `inventory.numbering.enabled` instead.
+- Files: `HasAttachments` on the model + `$model->attach($file, 'collection')` or `POST api/attachments` (model in
+  `attachments.attachables`, Gate `attachments.create`). Disk `attachments` (private). Downloads only through
+  `AttachmentManager::temporaryUrl()` (signed, tenant + Gate `attachments.view` in `AppServiceProvider`; add a `view`
+  policy per attachable model). Never the `public` disk, `Storage::url()`, or a user filename in a path. Direct S3
+  upload: `POST api/attachments/presign` (presigned POST form) then `POST api/attachments/{id}/complete`.
+- Invoice / receipt / quotation / delivery note / PO print: `Documents::make($type, $data)` (laravel-documents) →
+  `pdf()` / `download()` / `store($model, 'invoices')` / `escpos()`. No hand-built dompdf HTML in app code.
+- Menu: items in `config/authentication.php` → `menu` (or a package's `menu` key), then
+  `php artisan authentication:sync-menu`; frontends read `GET api/me/menu`. Showing an item is not authorization.
+- WhatsApp / email to people: a queued Laravel Notification with channels `whatsapp` (`toWhatsApp()` →
+  `ESolution\WhatsApp\Notifications\WhatsAppMessage`, `->tenant($key)` when queued in a multi-tenant app) and
+  `esolution-email` (`toEsolutionEmail()` → `ESolution\LaravelEmail\Notifications\EmailMessage`). Pattern:
+  `app/Notifications/InvoiceIssued.php`. No direct `WhatsAppService` / SendGrid calls for notifications.
 - Webhooks: verify signature first, unique external reference, repeat = no-op; listeners idempotent.
 - WhatsApp: keep `whatsapp:broadcast-run` scheduled every minute (it also re-dispatches broadcast messages still
   `queued` after `whatsapp.broadcast.stuck_after_minutes`, default 30).
@@ -80,6 +98,7 @@ commands and events that exist there or in `vendor/<package>/src`.
 composer setup              # first run: .env, APP_KEY, migrate, Passport keys + client, permissions, admin
 php artisan migrate
 php artisan authentication:sync-permissions
+php artisan authentication:sync-menu   # after changing a `menu` config key (db:seed / app:setup run it too)
 composer test               # SQLite in memory; CI also runs MySQL 8.4 and PostgreSQL 16
 ```
 
@@ -90,7 +109,8 @@ composer test               # SQLite in memory; CI also runs MySQL 8.4 and Postg
    (`userWith([...permissions])`, `as($user, ...)` with a real Passport token).
    Provider calls and callbacks use the package fakes and builders, never real hosts or hand-rolled signatures
    (`TestCase` calls `Http::preventStrayRequests()`): `BniFake`/`BniCallback`, `BriFake`/`BriCallback`, `BcaFake`,
-   `WhatsAppFake`/`WhatsAppWebhook`, `GoSendFake`/`GoSendWebhook`, `SendGridFake`/`SendGridWebhook`, `LokiFake`
-   (README "Provider fakes"; patterns in `tests/Feature/Examples/`).
+   `WhatsAppFake`/`WhatsAppWebhook`, `GoSendFake`/`GoSendWebhook`, `SendGridFake`/`SendGridWebhook`, `LokiFake`,
+   `AttachmentsFake`, `DocumentsFake`, `Sequence::fake()`, `MenuFake`; notifications via `WhatsAppFake` /
+   `SendGridFake` `assertNotificationSent()` (README "Provider fakes"; patterns in `tests/Feature/Examples/`).
 2. Self-review with `/esol:esol-review`.
 3. No edited released migrations, no float money, no unguarded routes (`tests/Feature/RouteSurfaceTest.php`).

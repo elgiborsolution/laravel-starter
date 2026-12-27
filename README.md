@@ -15,11 +15,13 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
 
   | Package | Version | Notes |
   |---|---|---|
-  | `elgibor-solution/laravel-support` | ^1.1 | shared contracts: response envelope, `TenantResolver`, `PaymentReceived`, `LegacyConfig` |
-  | `elgibor-solution/laravel-authentication` | ^3.0 | login, `/api/me`, roles, permissions (`Gate::before` resolves `Module.Resource.Action`) |
+  | `elgibor-solution/laravel-support` | ^1.2 | shared contracts: response envelope, `TenantResolver`, `PaymentReceived`, `LegacyConfig`, `Sequence` document numbers |
+  | `elgibor-solution/laravel-authentication` | ^3.1 | login, `/api/me`, roles, permissions (`Gate::before` resolves `Module.Resource.Action`), menu (`/api/me/menu`, `authentication:sync-menu`) |
+  | `elgibor-solution/laravel-attachments` | ^1.0 | private tenant-scoped files, signed downloads (disk `attachments`, Gate `attachments.view`) |
+  | `elgibor-solution/laravel-documents` | ^1.0 | invoice / receipt / quotation / delivery note / PO to HTML, PDF (dompdf), ESC/POS |
   | `elgibor-solution/laravel-2fa` | ^2.3 | two-factor login challenge |
   | `elgibor-solution/laravel-accounting` | ^4.0 | GL, journals, fiscal close |
-  | `elgibor-solution/laravel-inventory` | ^4.4 | stock, costing, kits, transfers; accounting + approval bridges |
+  | `elgibor-solution/laravel-inventory` | ^4.5 | stock, costing, kits, transfers; accounting + approval bridges; opt-in auto-numbering (`inventory.numbering`) |
   | `e-solution/laravel-approval-flow` | ^2.0 | approval workflows (note the `e-solution` vendor) |
   | `elgibor-solution/laravel-form-builder` | ^3.0 | data sources (MySQL/PostgreSQL only) |
   | `elgibor-solution/laravel-report-builder` | ^3.0 | reports, exports (`maatwebsite/excel` installed for xlsx) |
@@ -27,11 +29,11 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
   | `elgibor-solution/laravel-payment-bni` | ^3.0 | VA + QRIS SNAP callbacks, `BniBillingPaid` implements `PaymentReceived` (publish-only migrations) |
   | `elgibor-solution/laravel-payment-bri` | ^4.0 | BRIVA + QRIS SNAP callbacks, `BrivaPaymentPaid` / `QrisPaymentPaid` implement `PaymentReceived` (publish-only migrations) |
   | `elgibor-solution/laravel-payment-bca` | ^2.4 | outbound SNAP client, no routes |
-  | `elgibor-solution/laravel-whatsapp-meta` | ^3.0 | WhatsApp Cloud API + signed webhook |
+  | `elgibor-solution/laravel-whatsapp-meta` | ^3.1 | WhatsApp Cloud API + signed webhook; notification channel `whatsapp` |
   | `elgibor-solution/laravel-chatwoot` | ^3.0 | Chatwoot proxy (publish-only migrations) |
   | `elgibor-solution/laravel-botpress` | ^3.0 | Botpress client (publish-only migrations, fixed filenames) |
   | `elgibor-solution/laravel-delivery-gosend` | ^3.0 | GoSend + signed webhook |
-  | `elgibor-solution/laravel-email` | ^3.0 | SendGrid sender + signed event webhook |
+  | `elgibor-solution/laravel-email` | ^3.1 | SendGrid sender + signed event webhook; notification channel `esolution-email` |
   | `elgibor-solution/laravel-loki-logging` | ^3.0 | `loki` log channel (config key `loki`), `loki:persist` scheduled |
 
 - Providers are auto-discovered. Package configs are **not** published (package defaults are merged);
@@ -39,6 +41,10 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
   the setting is global, so every approvable model's table needs an `approval_status` column).
   `config/auth.php` adds the Passport `api` guard, `config/logging.php` adds the `loki` channel,
   `routes/console.php` holds the package schedules (see Production).
+- Building blocks wired for app code (details in "Recipes" below): `Sequence` numbers, private attachments
+  (`config/filesystems.php` disk `attachments`, `config/attachments.php`, Gate `attachments.view` in
+  `AppServiceProvider`), documents (no config needed), the app menu (`config/authentication.php` → `menu`) and an
+  example notification (`app/Notifications/InvoiceIssued.php`, channels `whatsapp` + `esolution-email`).
 - Package conventions you get with these majors (details in each package's README / UPGRADE.md):
   - **Response envelope, opt-in:** `ELGIBOR_RESPONSE_ENVELOPE=true` makes every package API route answer
     `{status, message, data, errors}` (+ `meta` on paginated lists) and render its errors the same way. Default off:
@@ -58,7 +64,7 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
 - Published migrations: Passport (`oauth_*`), and the publish-only ones of bni, bri, chatwoot and botpress.
   All other packages load their migrations from `vendor/`.
 - `database/seeders/DatabaseSeeder.php`: syncs every package permission
-  (`authentication:sync-permissions`), creates an `Administrator` role holding all of them, and an admin user
+  (`authentication:sync-permissions`) and the config menu items (`authentication:sync-menu`), creates an `Administrator` role holding all of them, and an admin user
   from `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Idempotent.
 - `php artisan app:setup` (in `routes/console.php`, run by `composer setup`): APP_KEY if missing, migrate,
   Passport keys if missing, Passport personal access client if missing, seed. Safe to re-run.
@@ -67,7 +73,9 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
   denial per package, real Passport login + 2FA, BNI/BRI signed callbacks with idempotent replay, BCA signing,
   WhatsApp/GoSend/SendGrid webhook signatures, accounting close, inventory ↔ accounting/approval bridges, exact
   decimal money, reports without hidden-column leaks, encrypted columns, the setup seeder, and
-  `PackageContractsTest` (every `<pkg>:install` registered, envelope off/on, foreign `X-Tenant` → 403).
+  `PackageContractsTest` (every `<pkg>:install` registered, envelope off/on, foreign `X-Tenant` → 403),
+  attachment upload + download authorization (`AttachmentsTest`), the menu tree, and
+  `Examples/InvoiceIssueTest` (Sequence number → PDF → attachment → WhatsApp + email notification).
   Passport keys are generated in memory per test run; nothing secret is committed.
 - `AGENTS.md` (project instructions for coding agents; `CLAUDE.md` imports it) and `.claude/settings.json`
   enabling the `esol@elgiborsolution` Claude Code plugin.
@@ -112,8 +120,9 @@ curl -s -X POST http://127.0.0.1:8000/api/login -H 'Content-Type: application/js
   -d '{"email":"admin@example.com","password":"..."}'
 ```
 
-After adding permissions to a config `permissions` key (or upgrading packages) run
-`php artisan authentication:sync-permissions` (or `php artisan db:seed`, which also re-grants Administrator).
+After adding permissions to a config `permissions` key or menu items to a `menu` key (or upgrading packages) run
+`php artisan authentication:sync-permissions` and `php artisan authentication:sync-menu` (or `php artisan db:seed`,
+which runs both and re-grants Administrator).
 
 ### Production
 
@@ -138,6 +147,32 @@ After adding permissions to a config `permissions` key (or upgrading packages) r
   | `advanced-reports:run-schedules` | every minute (registered by the package itself) | report-builder |
 
   Remove the lines of packages you remove.
+
+## Recipes
+
+Use the package for each of these; never hand-roll them in app code.
+
+- **Document numbers** (invoice, PO, receipt): `ElgiborSolution\Support\Numbering\Sequence::next('INV/{YEAR}/{MONTH}/{SEQ:4}', date: $date)`
+  inside the `DB::transaction` that saves the record (gapless; outside a transaction it throws
+  `SequenceOutsideTransactionException`). Per tenant (`TenantResolver::current()`; jobs use `runAs()`). Never
+  `max(number) + 1`. laravel-inventory numbers its own documents when `inventory.numbering.enabled` is true.
+- **File uploads**: add `ElgiborSolution\Attachments\Concerns\HasAttachments` to the model, then
+  `$model->attach($file, 'collection')` or the upload API (`POST api/attachments`: list the model in
+  `attachments.attachables` and define the Gate `attachments.create`). Files go to the private `attachments` disk;
+  downloads are signed URLs (`AttachmentManager::temporaryUrl()`) checked against the tenant and the Gate
+  `attachments.view` (`AppServiceProvider`: same tenant AND uploader or a `view` policy on the record; add a policy per
+  model). Direct-to-S3 uploads: `POST api/attachments/presign` returns a presigned POST form (`fields` + `file`), then
+  `POST api/attachments/{id}/complete`. Never the `public` disk.
+- **Invoice / receipt print**: `ElgiborSolution\Documents\Facades\Documents::make('invoice', $data)` →
+  `->pdf()`, `->download()`, `->store($model, 'invoices')` (into attachments), `->escpos()` for thermal printers.
+  Totals are verified (bcmath strings). Branding from `config/documents.php` (`documents:install`) or per tenant
+  (`DOCUMENTS_BRANDING_DRIVER=database`). Templates: `php artisan vendor:publish --tag=documents-views`.
+- **Menu**: items in `config/authentication.php` → `menu` (`key`, `label`, `parent`, `route`/`url`, `permission`),
+  `php artisan authentication:sync-menu`; frontends read `GET api/me/menu`. A hidden item is not authorization.
+- **WhatsApp / email to a user or customer**: a queued Laravel Notification with `via()` → `['whatsapp',
+  'esolution-email']`, `toWhatsApp()` returning `WhatsAppMessage` (pass `->tenant($key)` for queued multi-tenant
+  sends) and `toEsolutionEmail()` returning `EmailMessage` (`app/Notifications/InvoiceIssued.php`). Notifiables route
+  with `routeNotificationForWhatsApp()` / `routeNotificationForEsolutionEmail()` (or the `email` attribute).
 
 ## Tests
 
@@ -174,6 +209,11 @@ real package code runs) and a builder for its signed inbound requests. All of th
 | GoSend | `ESolution\GoSend\Testing\GoSendFake::fake()` | `GoSendWebhook::delivered($delivery)`, ... |
 | Email (SendGrid) | `ESolution\LaravelEmail\Testing\SendGridFake::fake()` | `SendGridWebhook::bounce($recipient)`, ... |
 | Loki | `ESolution\LaravelLokiLogging\Testing\LokiFake::fake()` → `assertLogged()` | — |
+| Attachments | `ElgiborSolution\Attachments\Testing\AttachmentsFake::fake()` → `assertStored()`, `assertDownloaded()` | — |
+| Documents | `ElgiborSolution\Documents\Testing\DocumentsFake::fake()` → `assertRendered('invoice', fn ($data) => ...)` | — |
+| Sequence | `ElgiborSolution\Support\Numbering\Sequence::fake()` → `assertIssued('INV/2026/12/0001')` (or the real table, as in `InvoiceIssueTest`) | — |
+| Menu | `ElgiborSolution\Authentication\Testing\MenuFake::fake($tree)` | — |
+| Notifications | `WhatsAppFake` → `assertNotificationSent(Notif::class, $to)`, `SendGridFake` → `assertNotificationSent(Notif::class, $to)` | — |
 
 Factories: `WhatsappAccount::factory()`, `WhatsappMessage::factory()`, `GoSendDelivery::factory()`,
 `EmailTemplate::factory()`, `Broadcast::factory()`, `BroadcastRecipient::factory()`. Copy the pattern from
@@ -207,6 +247,8 @@ Rejection tests: `->withSecret('wrong')` / `->unsigned()` (WhatsApp), `->withTok
 | whatsapp-meta | `WhatsAppTest`, `whatsapp/` |
 | chatwoot / botpress | `ChatwootBotpressTest` |
 | delivery-gosend / email / loki-logging | `GoSendEmailLokiTest` (one method each), `gosend/`, `laravel-email/` |
+| attachments | `AttachmentsTest`, `ElgiborSolution\Attachments`, `config/attachments.php`, the `attachments` disk and Gate (`AppServiceProvider`), `tests/Models/Order.php` |
+| documents | `ElgiborSolution\Documents`, `Examples/InvoiceIssueTest`, `AuthTest::adminRoutes()` row |
 
 laravel-authentication (and Passport) is the base of the permission model and `tests/TestCase.php`; keep it.
 
@@ -237,6 +279,8 @@ Use the command when you add a package back to an app, or to get fresh publish-o
 | botpress | `botpress:install` | config, migrations |
 | delivery-gosend | `gosend:install` | config |
 | email | `laravel-email:install` | config |
+| attachments | `attachments:install` | config (this template keeps only `config/attachments.php` with the disk) |
+| documents | `documents:install` | config (branding defaults), prints the permissions |
 | loki-logging | `loki:install` | config (prints the `loki` channel snippet, wired in `config/logging.php` here) |
 
 ## Upgrade policy
@@ -256,6 +300,18 @@ re-publishing it is safe.) A new major (or Laravel 13) is a deliberate change: r
 bump the constraint, and run the tests on all three databases (CI does).
 
 ### Apps started from an older version of this template
+
+**From the 2026-12-26 template (Phase D building blocks, 2026-12-27):**
+
+1. `composer require elgibor-solution/laravel-support:^1.2 elgibor-solution/laravel-authentication:^3.1
+   elgibor-solution/laravel-inventory:^4.5 elgibor-solution/laravel-whatsapp-meta:^3.1 elgibor-solution/laravel-email:^3.1
+   elgibor-solution/laravel-attachments:^1.0 elgibor-solution/laravel-documents:^1.0 -W`
+2. `php artisan migrate` (`elgibor_sequences`, `menu_items`, `attachments`, `document_brandings`, `document_templates`).
+3. Copy the `attachments` disk (`config/filesystems.php`), `config/attachments.php` and the `attachments.view` Gate
+   (`AppServiceProvider`); add `authentication:sync-menu` next to `sync-permissions` in your seeder / deploy.
+4. `php artisan authentication:sync-permissions && php artisan authentication:sync-menu`, `composer test`.
+
+**From templates before 2026-12-26:**
 
 The template moved to the coordinated majors of 2026-12-26 (versions in the table above; `laravel-support` ^1.1,
 PHP ^8.3). In an app started earlier:
