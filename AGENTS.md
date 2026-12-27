@@ -45,10 +45,11 @@ commands and events that exist there or in `vendor/<package>/src`.
   `Administrator` on each run: do not give that role to users who should have less).
 - Tenant: ask `app(ElgiborSolution\Support\Tenancy\TenantResolver::class)` (`current()`, `forUser()`, `allows()`),
   never read `X-Tenant` / a body `tenant_id` yourself. A named tenant is accepted only via the
-  `elgibor.tenant-access` Gate (receives the tenant key string) or, without the Gate, when it equals the user's
+  `elgibor.tenant-access` Gate (receives the tenant key string; defining it replaces the own-tenant rule, so it must
+  also return true for the user's own tenant) or, without the Gate, when it equals the user's
   `tenant_id` (`ELGIBOR_TENANT_USER_ATTRIBUTE`). Jobs, queued listeners and commands have no request user: wrap the
   work in `runAs($tenantId, fn () => ...)`. Never inject `TenantResolver` into a singleton.
-- Document numbers: `ElgiborSolution\Support\Numbering\Sequence::next('INV/{YEAR}/{MONTH}/{SEQ:4}', date: $date)` inside
+- Document numbers: `ElgiborSolution\Support\Numbering\Sequence::next('INV/{YEAR}/{MONTH}/{SEQ:4}', date: Carbon::parse($date))` inside
   the `DB::transaction` that saves the record (gapless, per tenant; jobs inside `runAs()`). Never `max()+1`, `count()+1`
   or a hand-made counter table. Inventory documents: enable `inventory.numbering.enabled` instead. Keep the transaction
   short (number + save, `DB::transaction($fn, 3)`); render/store PDFs and notify after commit (or `->afterCommit()`).

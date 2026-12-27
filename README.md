@@ -52,8 +52,9 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
   - **Tenancy:** a tenant named by `X-Tenant` / `{tenantId}` on a package route is accepted only when the
     `elgibor.tenant-access` Gate allows it, or (no Gate, the default here) when it equals the user's `tenant_id`;
     else 403. Define `Gate::define('elgibor.tenant-access', fn ($user, string $tenantId) => ...)` in
-    `AppServiceProvider` if users may act in several tenants. Jobs and commands name their tenant with
-    `app(TenantResolver::class)->runAs($tenantId, fn () => ...)`.
+    `AppServiceProvider` if users may act in several tenants. Defining it replaces the own-tenant rule, so it must allow
+    the user's own tenant too: `fn ($user, string $t) => $t === (string) $user->tenant_id || <your membership check>`.
+    Jobs and commands name their tenant with `app(TenantResolver::class)->runAs($tenantId, fn () => ...)`.
   - **Routes:** each package with routes reads `config('<key>.routes')` = `enabled`, `prefix`, `middleware`
     (`webhook_middleware` for callbacks). Defaults keep the URLs used here; override with a small config file.
   - **Legacy config fails loudly:** a removed or renamed config key or env var (e.g. `config/l3.php`,
@@ -152,7 +153,8 @@ which runs both and re-grants Administrator).
 
 Use the package for each of these; never hand-roll them in app code.
 
-- **Document numbers** (invoice, PO, receipt): `ElgiborSolution\Support\Numbering\Sequence::next('INV/{YEAR}/{MONTH}/{SEQ:4}', date: $date)`
+- **Document numbers** (invoice, PO, receipt): `ElgiborSolution\Support\Numbering\Sequence::next('INV/{YEAR}/{MONTH}/{SEQ:4}', date: Carbon::parse($date))`
+  (`date:` takes a Carbon instance, `?CarbonInterface`)
   inside the `DB::transaction` that saves the record (gapless; outside a transaction it throws
   `SequenceOutsideTransactionException`). Per tenant (`TenantResolver::current()`; jobs use `runAs()`). Never
   `max(number) + 1`. laravel-inventory numbers its own documents when `inventory.numbering.enabled` is true.
