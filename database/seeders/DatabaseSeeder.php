@@ -13,7 +13,8 @@ class DatabaseSeeder extends Seeder
 {
     /**
      * Idempotent: safe to run after every deploy / package upgrade.
-     * 1. Create every package permission (Module.Resource.Action) via laravel-authentication.
+     * 1. Create every package permission (Module.Resource.Action) and store the config menu items
+     *    (authentication.menu + every package's `menu` key) via laravel-authentication.
      * 2. "Administrator" role holding all permissions.
      * 3. Admin user from ADMIN_EMAIL / ADMIN_PASSWORD (skipped when unset; password never overwritten).
      */
@@ -21,6 +22,10 @@ class DatabaseSeeder extends Seeder
     {
         if (Artisan::call('authentication:sync-permissions') !== 0) {
             throw new RuntimeException('authentication:sync-permissions failed: '.Artisan::output());
+        }
+        $this->command?->info(trim(Artisan::output()));
+        if (Artisan::call('authentication:sync-menu') !== 0) {
+            throw new RuntimeException('authentication:sync-menu failed: '.Artisan::output());
         }
         $this->command?->info(trim(Artisan::output()));
 

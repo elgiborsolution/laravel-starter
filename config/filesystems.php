@@ -38,6 +38,16 @@ return [
             'report' => false,
         ],
 
+        // laravel-attachments (config/attachments.php): private, never web-served. Production on S3: set
+        // ATTACHMENTS_DISK=s3 (a disk without 'visibility' => 'public'; the package refuses public disks).
+        'attachments' => [
+            'driver' => 'local',
+            'root' => storage_path('app/attachments'),
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
@@ -56,7 +66,7 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
+            'throw' => true, // fail loudly instead of returning false on a failed write
             'report' => false,
         ],
 

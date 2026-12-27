@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0008a358116479f696d2cf0099ccf8a2",
+    "content-hash": "6455687f160fe1db0d6659ae4975bf8a",
     "packages": [
         {
             "name": "brick/math",
@@ -141,6 +141,170 @@
             ],
             "time": "2026-09-06T14:11:38+00:00",
             "published-time": "2026-09-06T14:15:00+00:00"
+        },
+        {
+            "name": "chillerlan/php-qrcode",
+            "version": "5.0.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/chillerlan/php-qrcode.git",
+                "reference": "7b66282572fc14075c0507d74d9837dab25b38d6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/chillerlan/php-qrcode/zipball/7b66282572fc14075c0507d74d9837dab25b38d6",
+                "reference": "7b66282572fc14075c0507d74d9837dab25b38d6",
+                "shasum": ""
+            },
+            "require": {
+                "chillerlan/php-settings-container": "^2.1.6 || ^3.2.1",
+                "ext-mbstring": "*",
+                "php": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "chillerlan/php-authenticator": "^4.3.1 || ^5.2.1",
+                "ext-fileinfo": "*",
+                "phan/phan": "^5.5.2",
+                "phpcompatibility/php-compatibility": "10.x-dev",
+                "phpmd/phpmd": "^2.15",
+                "phpunit/phpunit": "^9.6",
+                "setasign/fpdf": "^1.8.2",
+                "slevomat/coding-standard": "^8.23.0",
+                "squizlabs/php_codesniffer": "^4.0.0"
+            },
+            "suggest": {
+                "chillerlan/php-authenticator": "Yet another Google authenticator! Also creates URIs for mobile apps.",
+                "setasign/fpdf": "Required to use the QR FPDF output.",
+                "simple-icons/simple-icons": "SVG icons that you can use to embed as logos in the QR Code"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "chillerlan\\QRCode\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Kazuhiko Arase",
+                    "homepage": "https://github.com/kazuhikoarase/qrcode-generator"
+                },
+                {
+                    "name": "ZXing Authors",
+                    "homepage": "https://github.com/zxing/zxing"
+                },
+                {
+                    "name": "Ashot Khanamiryan",
+                    "homepage": "https://github.com/khanamiryan/php-qrcode-detector-decoder"
+                },
+                {
+                    "name": "Smiley",
+                    "email": "smiley@chillerlan.net",
+                    "homepage": "https://github.com/codemasher"
+                },
+                {
+                    "name": "Contributors",
+                    "homepage": "https://github.com/chillerlan/php-qrcode/graphs/contributors"
+                }
+            ],
+            "description": "A QR Code generator and reader with a user-friendly API. PHP 7.4+",
+            "homepage": "https://github.com/chillerlan/php-qrcode",
+            "keywords": [
+                "phpqrcode",
+                "qr",
+                "qr code",
+                "qr-reader",
+                "qrcode",
+                "qrcode-generator",
+                "qrcode-reader"
+            ],
+            "support": {
+                "docs": "https://php-qrcode.readthedocs.io",
+                "issues": "https://github.com/chillerlan/php-qrcode/issues",
+                "source": "https://github.com/chillerlan/php-qrcode"
+            },
+            "funding": [
+                {
+                    "url": "https://ko-fi.com/codemasher",
+                    "type": "Ko-Fi"
+                }
+            ],
+            "time": "2025-11-23T23:51:44+00:00",
+            "published-time": "2025-11-24T13:05:56+00:00"
+        },
+        {
+            "name": "chillerlan/php-settings-container",
+            "version": "3.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/chillerlan/php-settings-container.git",
+                "reference": "a0a487cbf5344f721eb504bf0f59bada40c381b7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/chillerlan/php-settings-container/zipball/a0a487cbf5344f721eb504bf0f59bada40c381b7",
+                "reference": "a0a487cbf5344f721eb504bf0f59bada40c381b7",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "php": "^8.1"
+            },
+            "require-dev": {
+                "phan/phan": "^5.5.2",
+                "phpmd/phpmd": "^2.15",
+                "phpstan/phpstan": "^2.1.31",
+                "phpstan/phpstan-deprecation-rules": "^2.0.3",
+                "phpunit/phpunit": "^10.5",
+                "slevomat/coding-standard": "^8.22",
+                "squizlabs/php_codesniffer": "^4.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "chillerlan\\Settings\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Smiley",
+                    "email": "smiley@chillerlan.net",
+                    "homepage": "https://github.com/codemasher"
+                }
+            ],
+            "description": "A container class for immutable settings objects. Not a DI container.",
+            "homepage": "https://github.com/chillerlan/php-settings-container",
+            "keywords": [
+                "Settings",
+                "configuration",
+                "container",
+                "helper",
+                "property hook"
+            ],
+            "support": {
+                "issues": "https://github.com/chillerlan/php-settings-container/issues",
+                "source": "https://github.com/chillerlan/php-settings-container"
+            },
+            "funding": [
+                {
+                    "url": "https://www.paypal.com/donate?hosted_button_id=WLYUNAT9ZTJZ4",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://ko-fi.com/codemasher",
+                    "type": "ko_fi"
+                }
+            ],
+            "time": "2026-03-20T21:10:52+00:00",
+            "published-time": "2026-03-20T21:26:09+00:00"
         },
         {
             "name": "composer/pcre",
@@ -609,6 +773,164 @@
             "published-time": "2026-10-01T07:01:28+00:00"
         },
         {
+            "name": "dompdf/dompdf",
+            "version": "v3.1.6",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dompdf/dompdf.git",
+                "reference": "6d4b4eb8500f7a786da8868ba463a71b725a4005"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dompdf/dompdf/zipball/6d4b4eb8500f7a786da8868ba463a71b725a4005",
+                "reference": "6d4b4eb8500f7a786da8868ba463a71b725a4005",
+                "shasum": ""
+            },
+            "require": {
+                "dompdf/php-font-lib": "^1.0.0",
+                "dompdf/php-svg-lib": "^1.0.0",
+                "ext-dom": "*",
+                "ext-mbstring": "*",
+                "masterminds/html5": "^2.0",
+                "php": "^7.1 || ^8.0"
+            },
+            "require-dev": {
+                "ext-gd": "*",
+                "ext-json": "*",
+                "ext-zip": "*",
+                "mockery/mockery": "^1.3",
+                "phpunit/phpunit": "^7.5 || ^8 || ^9 || ^10 || ^11",
+                "squizlabs/php_codesniffer": "^3.5",
+                "symfony/process": "^4.4 || ^5.4 || ^6.2 || ^7.0"
+            },
+            "suggest": {
+                "ext-gd": "Needed to process images",
+                "ext-gmagick": "Improves image processing performance",
+                "ext-imagick": "Improves image processing performance",
+                "ext-zlib": "Needed for pdf stream compression"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Dompdf\\": "src/"
+                },
+                "classmap": [
+                    "lib/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "LGPL-2.1"
+            ],
+            "authors": [
+                {
+                    "name": "The Dompdf Community",
+                    "homepage": "https://github.com/dompdf/dompdf/blob/master/AUTHORS.md"
+                }
+            ],
+            "description": "DOMPDF is a CSS 2.1 compliant HTML to PDF converter",
+            "homepage": "https://github.com/dompdf/dompdf",
+            "support": {
+                "issues": "https://github.com/dompdf/dompdf/issues",
+                "source": "https://github.com/dompdf/dompdf/tree/v3.1.6"
+            },
+            "time": "2026-07-20T12:29:38+00:00",
+            "published-time": "2026-07-20T12:35:08+00:00"
+        },
+        {
+            "name": "dompdf/php-font-lib",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dompdf/php-font-lib.git",
+                "reference": "a6e9a688a2a80016ac080b97be73d3e10c444c9a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dompdf/php-font-lib/zipball/a6e9a688a2a80016ac080b97be73d3e10c444c9a",
+                "reference": "a6e9a688a2a80016ac080b97be73d3e10c444c9a",
+                "shasum": ""
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "php": "^7.1 || ^8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^7.5 || ^8 || ^9 || ^10 || ^11 || ^12"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "FontLib\\": "src/FontLib"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "LGPL-2.1-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "The FontLib Community",
+                    "homepage": "https://github.com/dompdf/php-font-lib/blob/master/AUTHORS.md"
+                }
+            ],
+            "description": "A library to read, parse, export and make subsets of different types of font files.",
+            "homepage": "https://github.com/dompdf/php-font-lib",
+            "support": {
+                "issues": "https://github.com/dompdf/php-font-lib/issues",
+                "source": "https://github.com/dompdf/php-font-lib/tree/1.0.2"
+            },
+            "time": "2026-01-20T14:10:26+00:00",
+            "published-time": "2026-01-20T14:14:50+00:00"
+        },
+        {
+            "name": "dompdf/php-svg-lib",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dompdf/php-svg-lib.git",
+                "reference": "8259ffb930817e72b1ff1caef5d226501f3dfeb1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dompdf/php-svg-lib/zipball/8259ffb930817e72b1ff1caef5d226501f3dfeb1",
+                "reference": "8259ffb930817e72b1ff1caef5d226501f3dfeb1",
+                "shasum": ""
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "php": "^7.1 || ^8.0",
+                "sabberworm/php-css-parser": "^8.4 || ^9.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^7.5 || ^8 || ^9 || ^10 || ^11"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Svg\\": "src/Svg"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "LGPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "The SvgLib Community",
+                    "homepage": "https://github.com/dompdf/php-svg-lib/blob/master/AUTHORS.md"
+                }
+            ],
+            "description": "A library to read, parse and export to PDF SVG files.",
+            "homepage": "https://github.com/dompdf/php-svg-lib",
+            "support": {
+                "issues": "https://github.com/dompdf/php-svg-lib/issues",
+                "source": "https://github.com/dompdf/php-svg-lib/tree/1.0.2"
+            },
+            "time": "2026-01-02T16:01:13+00:00",
+            "published-time": "2026-01-02T16:02:22+00:00"
+        },
+        {
             "name": "dragonmantank/cron-expression",
             "version": "v3.6.1",
             "source": {
@@ -928,17 +1250,95 @@
             "published-time": "2026-12-26T16:38:54+00:00"
         },
         {
-            "name": "elgibor-solution/laravel-authentication",
-            "version": "v3.0.0",
+            "name": "elgibor-solution/laravel-attachments",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/elgiborsolution/laravel-auth.git",
-                "reference": "340f8b9a639ac566f2b8d38dbc873517939249c3"
+                "url": "https://github.com/elgiborsolution/laravel-attachments.git",
+                "reference": "6d8d798ab265d5e7cf8487430d0fa7ef1d338613"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-auth/zipball/340f8b9a639ac566f2b8d38dbc873517939249c3",
-                "reference": "340f8b9a639ac566f2b8d38dbc873517939249c3",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-attachments/zipball/6d8d798ab265d5e7cf8487430d0fa7ef1d338613",
+                "reference": "6d8d798ab265d5e7cf8487430d0fa7ef1d338613",
+                "shasum": ""
+            },
+            "require": {
+                "elgibor-solution/laravel-support": "^1.1",
+                "ext-fileinfo": "*",
+                "illuminate/auth": "^12.0|^13.0",
+                "illuminate/bus": "^12.0|^13.0",
+                "illuminate/console": "^12.0|^13.0",
+                "illuminate/contracts": "^12.0|^13.0",
+                "illuminate/database": "^12.0|^13.0",
+                "illuminate/events": "^12.0|^13.0",
+                "illuminate/filesystem": "^12.0|^13.0",
+                "illuminate/http": "^12.0|^13.0",
+                "illuminate/queue": "^12.0|^13.0",
+                "illuminate/routing": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
+                "illuminate/validation": "^12.0|^13.0",
+                "league/flysystem": "^3.0",
+                "php": "^8.3",
+                "symfony/mime": "^7.0|^8.0"
+            },
+            "require-dev": {
+                "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
+                "league/flysystem-aws-s3-v3": "^3.0",
+                "orchestra/testbench": "^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "suggest": {
+                "league/flysystem-aws-s3-v3": "S3-compatible disks: redirect downloads to temporary URLs and presigned uploads"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "ElgiborSolution\\Attachments\\AttachmentsServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "ElgiborSolution\\Attachments\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "description": "Secure file attachments for Eloquent models: content-sniffed validation, private storage, tenant-scoped signed downloads, optional virus scanning and S3 presigned uploads.",
+            "keywords": [
+                "attachments",
+                "elgibor",
+                "files",
+                "laravel",
+                "uploads"
+            ],
+            "support": {
+                "issues": "https://github.com/elgiborsolution/laravel-attachments/issues",
+                "source": "https://github.com/elgiborsolution/laravel-attachments/tree/1.0.0"
+            },
+            "time": "2026-12-27T02:20:25+00:00",
+            "published-time": "2026-12-27T05:46:34+00:00"
+        },
+        {
+            "name": "elgibor-solution/laravel-authentication",
+            "version": "v3.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/elgiborsolution/laravel-auth.git",
+                "reference": "0110cc81168c107a89c0849081963d9430e6fd7a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-auth/zipball/0110cc81168c107a89c0849081963d9430e6fd7a",
+                "reference": "0110cc81168c107a89c0849081963d9430e6fd7a",
                 "shasum": ""
             },
             "require": {
@@ -983,10 +1383,10 @@
             "description": "A standalone authentication package using Laravel Passport and Spatie Permission.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-auth/issues",
-                "source": "https://github.com/elgiborsolution/laravel-auth/tree/v3.0.0"
+                "source": "https://github.com/elgiborsolution/laravel-auth/tree/v3.1.0"
             },
-            "time": "2026-12-26T16:38:30+00:00",
-            "published-time": "2026-12-26T16:38:45+00:00"
+            "time": "2026-12-27T02:25:56+00:00",
+            "published-time": "2026-12-27T02:26:04+00:00"
         },
         {
             "name": "elgibor-solution/laravel-botpress",
@@ -1244,17 +1644,114 @@
             "published-time": "2026-12-26T16:33:02+00:00"
         },
         {
-            "name": "elgibor-solution/laravel-email",
-            "version": "3.0.0",
+            "name": "elgibor-solution/laravel-documents",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/elgiborsolution/laravel-email.git",
-                "reference": "86218648fee2822131d1c150feb7bb8ebfdaed6a"
+                "url": "https://github.com/elgiborsolution/laravel-documents.git",
+                "reference": "bdce7b941611c159ec07e73e879759763d05fd74"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-email/zipball/86218648fee2822131d1c150feb7bb8ebfdaed6a",
-                "reference": "86218648fee2822131d1c150feb7bb8ebfdaed6a",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-documents/zipball/bdce7b941611c159ec07e73e879759763d05fd74",
+                "reference": "bdce7b941611c159ec07e73e879759763d05fd74",
+                "shasum": ""
+            },
+            "require": {
+                "chillerlan/php-qrcode": "^5.0",
+                "dompdf/dompdf": "^3.1.6",
+                "elgibor-solution/laravel-support": "^1.1",
+                "ext-bcmath": "*",
+                "ext-dom": "*",
+                "ext-mbstring": "*",
+                "illuminate/cache": "^12.0|^13.0",
+                "illuminate/console": "^12.0|^13.0",
+                "illuminate/contracts": "^12.0|^13.0",
+                "illuminate/database": "^12.0|^13.0",
+                "illuminate/http": "^12.0|^13.0",
+                "illuminate/queue": "^12.0|^13.0",
+                "illuminate/routing": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
+                "illuminate/validation": "^12.0|^13.0",
+                "illuminate/view": "^12.0|^13.0",
+                "php": "^8.3",
+                "symfony/html-sanitizer": "^7.4|^8.0",
+                "symfony/process": "^7.2|^8.0"
+            },
+            "conflict": {
+                "spatie/browsershot": "<5.5"
+            },
+            "require-dev": {
+                "dedoc/scramble": "0.13.55",
+                "larastan/larastan": "^3.0",
+                "orchestra/testbench": "^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "suggest": {
+                "elgibor-solution/laravel-attachments": "Required for RenderedDocument::store(), queue() and attachment logos (private, signed storage).",
+                "spatie/browsershot": "Optional headless-Chromium PDF driver, >= 5.5 (network and local files blocked, JavaScript off)."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "Documents": "ElgiborSolution\\Documents\\Facades\\Documents"
+                    },
+                    "providers": [
+                        "ElgiborSolution\\Documents\\DocumentsServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "ElgiborSolution\\Documents\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Elgibor Solution",
+                    "email": "dev@elgibor-solution.com"
+                }
+            ],
+            "description": "Invoice, receipt, quotation, delivery note and purchase order rendering for Laravel: HTML, PDF (hardened dompdf) and ESC/POS thermal, verified bcmath totals, terbilang, QRIS QR, per-tenant branding and sandboxed tenant templates.",
+            "keywords": [
+                "dompdf",
+                "elgibor",
+                "escpos",
+                "invoice",
+                "kwitansi",
+                "laravel",
+                "pdf",
+                "qris",
+                "receipt",
+                "terbilang"
+            ],
+            "support": {
+                "issues": "https://github.com/elgiborsolution/laravel-documents/issues",
+                "source": "https://github.com/elgiborsolution/laravel-documents/tree/1.0.0"
+            },
+            "time": "2026-12-27T02:41:04+00:00",
+            "published-time": "2026-12-27T05:44:44+00:00"
+        },
+        {
+            "name": "elgibor-solution/laravel-email",
+            "version": "3.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/elgiborsolution/laravel-email.git",
+                "reference": "66468c6c0268ca838de1017612a0e3b8de6a765f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-email/zipball/66468c6c0268ca838de1017612a0e3b8de6a765f",
+                "reference": "66468c6c0268ca838de1017612a0e3b8de6a765f",
                 "shasum": ""
             },
             "require": {
@@ -1300,10 +1797,10 @@
             "description": "Laravel package for multi-provider broadcast email with SendGrid, templates, events tracking, suppression list, and anti-spam optimizations.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-email/issues",
-                "source": "https://github.com/elgiborsolution/laravel-email/tree/3.0.0"
+                "source": "https://github.com/elgiborsolution/laravel-email/tree/3.1.0"
             },
-            "time": "2026-12-26T16:33:03+00:00",
-            "published-time": "2026-12-26T16:33:10+00:00"
+            "time": "2026-12-27T01:42:39+00:00",
+            "published-time": "2026-12-27T01:42:56+00:00"
         },
         {
             "name": "elgibor-solution/laravel-form-builder",
@@ -1368,20 +1865,20 @@
         },
         {
             "name": "elgibor-solution/laravel-inventory",
-            "version": "4.4.0",
+            "version": "4.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-inventory.git",
-                "reference": "64a30f575810b3cc5cc42ed5139099b77abef517"
+                "reference": "c91508e0840c5a6626b156119b88e0f61e10b436"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-inventory/zipball/64a30f575810b3cc5cc42ed5139099b77abef517",
-                "reference": "64a30f575810b3cc5cc42ed5139099b77abef517",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-inventory/zipball/c91508e0840c5a6626b156119b88e0f61e10b436",
+                "reference": "c91508e0840c5a6626b156119b88e0f61e10b436",
                 "shasum": ""
             },
             "require": {
-                "elgibor-solution/laravel-support": "^1.1",
+                "elgibor-solution/laravel-support": "^1.2",
                 "ext-bcmath": "*",
                 "illuminate/database": "^12.0|^13.0",
                 "illuminate/events": "^12.0|^13.0",
@@ -1444,10 +1941,10 @@
             "description": "Extensible inventory core with scoped stock, costing, tracking, workflow, and reservations for Laravel.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-inventory/issues",
-                "source": "https://github.com/elgiborsolution/laravel-inventory/tree/4.4.0"
+                "source": "https://github.com/elgiborsolution/laravel-inventory/tree/4.5.0"
             },
-            "time": "2026-12-26T16:53:29+00:00",
-            "published-time": "2026-12-26T16:53:37+00:00"
+            "time": "2026-12-27T04:29:53+00:00",
+            "published-time": "2026-12-27T04:30:31+00:00"
         },
         {
             "name": "elgibor-solution/laravel-loki-logging",
@@ -1792,16 +2289,16 @@
         },
         {
             "name": "elgibor-solution/laravel-support",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-support.git",
-                "reference": "c6c93cfa662282541e112e46d026da6cb5671f66"
+                "reference": "e7c567e329d74d7707c81c1bf10dcc3935c32708"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-support/zipball/c6c93cfa662282541e112e46d026da6cb5671f66",
-                "reference": "c6c93cfa662282541e112e46d026da6cb5671f66",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-support/zipball/e7c567e329d74d7707c81c1bf10dcc3935c32708",
+                "reference": "e7c567e329d74d7707c81c1bf10dcc3935c32708",
                 "shasum": ""
             },
             "require": {
@@ -1848,32 +2345,33 @@
             "license": [
                 "Apache-2.0"
             ],
-            "description": "Shared contracts for Elgibor Laravel packages: JSON API envelope, package-scoped exception rendering, standard route groups, tenant resolver, payment event contract, install-command helpers and CI lints.",
+            "description": "Shared contracts for Elgibor Laravel packages: JSON API envelope, package-scoped exception rendering, standard route groups, tenant resolver, payment event contract, gapless document numbering, install-command helpers and CI lints.",
             "keywords": [
                 "api-response",
                 "elgibor",
                 "laravel",
+                "numbering",
                 "tenancy"
             ],
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-support/issues",
-                "source": "https://github.com/elgiborsolution/laravel-support/tree/1.1.0"
+                "source": "https://github.com/elgiborsolution/laravel-support/tree/1.2.0"
             },
-            "time": "2026-12-26T15:46:14+00:00",
-            "published-time": "2026-12-26T16:23:02+00:00"
+            "time": "2026-12-27T02:26:28+00:00",
+            "published-time": "2026-12-27T02:26:36+00:00"
         },
         {
             "name": "elgibor-solution/laravel-whatsapp-meta",
-            "version": "3.0.0",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-whatsapp.git",
-                "reference": "0983576aea83995bc77abd36e443b6b9c57e8329"
+                "reference": "230b46ec7800c1157bd8ee9c4175e540f8243358"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-whatsapp/zipball/0983576aea83995bc77abd36e443b6b9c57e8329",
-                "reference": "0983576aea83995bc77abd36e443b6b9c57e8329",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-whatsapp/zipball/230b46ec7800c1157bd8ee9c4175e540f8243358",
+                "reference": "230b46ec7800c1157bd8ee9c4175e540f8243358",
                 "shasum": ""
             },
             "require": {
@@ -1915,10 +2413,10 @@
             "description": "Laravel package for Meta WhatsApp Business Cloud API: templates CRUD, sending messages, multi-account, broadcasts, webhooks.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-whatsapp/issues",
-                "source": "https://github.com/elgiborsolution/laravel-whatsapp/tree/3.0.0"
+                "source": "https://github.com/elgiborsolution/laravel-whatsapp/tree/3.1.0"
             },
-            "time": "2026-12-26T16:33:11+00:00",
-            "published-time": "2026-12-26T16:33:31+00:00"
+            "time": "2026-12-27T02:07:41+00:00",
+            "published-time": "2026-12-27T02:07:58+00:00"
         },
         {
             "name": "ezyang/htmlpurifier",
@@ -4168,6 +4666,75 @@
             "published-time": "2022-12-02T22:55:17+00:00"
         },
         {
+            "name": "masterminds/html5",
+            "version": "2.13.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Masterminds/html5-php.git",
+                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/a0d4fa584963d60c6abef6606e1f11ad91df07fd",
+                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-mbstring": "*",
+                "php": ">=7.4"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^6 || ^7 || ^8 || ^9 || ^10"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.7-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Masterminds\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Matt Butcher",
+                    "email": "technosophos@gmail.com"
+                },
+                {
+                    "name": "Matt Farina",
+                    "email": "matt@mattfarina.com"
+                },
+                {
+                    "name": "Asmir Mustafic",
+                    "email": "goetas@gmail.com"
+                }
+            ],
+            "description": "An HTML5 parser and serializer.",
+            "homepage": "http://masterminds.github.io/html5-php",
+            "keywords": [
+                "HTML5",
+                "dom",
+                "html",
+                "parser",
+                "querypath",
+                "serializer",
+                "xml"
+            ],
+            "support": {
+                "issues": "https://github.com/Masterminds/html5-php/issues",
+                "source": "https://github.com/Masterminds/html5-php/tree/2.13.0"
+            },
+            "time": "2026-12-08T21:56:46+00:00",
+            "published-time": "2026-12-08T21:57:45+00:00"
+        },
+        {
             "name": "monolog/monolog",
             "version": "3.14.0",
             "source": {
@@ -4446,16 +5013,16 @@
         },
         {
             "name": "nette/utils",
-            "version": "v4.1.6",
+            "version": "v4.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/utils.git",
-                "reference": "6bf24518accf32cf845bca305e0b92078700fd01"
+                "reference": "08d394957db169a7295fcd455f63af200721610d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/utils/zipball/6bf24518accf32cf845bca305e0b92078700fd01",
-                "reference": "6bf24518accf32cf845bca305e0b92078700fd01",
+                "url": "https://api.github.com/repos/nette/utils/zipball/08d394957db169a7295fcd455f63af200721610d",
+                "reference": "08d394957db169a7295fcd455f63af200721610d",
                 "shasum": ""
             },
             "require": {
@@ -4505,36 +5072,29 @@
                 {
                     "name": "David Grudl",
                     "homepage": "https://davidgrudl.com"
-                },
-                {
-                    "name": "Nette Community",
-                    "homepage": "https://nette.org/contributors"
                 }
             ],
-            "description": "🛠  Nette Utils: lightweight utilities for string & array manipulation, image handling, safe JSON encoding/decoding, validation, slug or strong password generating etc.",
-            "homepage": "https://nette.org",
+            "description": "🛠 Nette Utils: small, well-tested helpers you would otherwise write yourself. Strings and arrays with UTF-8 in mind, safe JSON, images, validators, the file system and more.",
+            "homepage": "https://doc.nette.org/utils",
             "keywords": [
-                "array",
-                "core",
-                "datetime",
+                "arrays",
+                "filesystem",
+                "helpers",
                 "images",
                 "json",
                 "nette",
-                "paginator",
-                "password",
-                "slugify",
-                "string",
-                "unicode",
+                "slug",
+                "strings",
                 "utf-8",
-                "utility",
+                "utilities",
                 "validation"
             ],
             "support": {
                 "issues": "https://github.com/nette/utils/issues",
-                "source": "https://github.com/nette/utils/tree/v4.1.6"
+                "source": "https://github.com/nette/utils/tree/v4.1.7"
             },
-            "time": "2026-10-20T17:07:56+00:00",
-            "published-time": "2026-10-20T17:48:30+00:00"
+            "time": "2026-12-26T19:58:23+00:00",
+            "published-time": "2026-12-26T20:01:47+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -6049,6 +6609,85 @@
             "published-time": "2026-11-14T23:35:39+00:00"
         },
         {
+            "name": "sabberworm/php-css-parser",
+            "version": "v9.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/MyIntervals/PHP-CSS-Parser.git",
+                "reference": "f284e63b6e891e0c28631e54ba06c3ed102a9ef3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/MyIntervals/PHP-CSS-Parser/zipball/f284e63b6e891e0c28631e54ba06c3ed102a9ef3",
+                "reference": "f284e63b6e891e0c28631e54ba06c3ed102a9ef3",
+                "shasum": ""
+            },
+            "require": {
+                "ext-iconv": "*",
+                "php": "^7.2.0 || ~8.0.0 || ~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
+            },
+            "require-dev": {
+                "php-parallel-lint/php-parallel-lint": "1.4.0",
+                "phpstan/extension-installer": "1.4.3",
+                "phpstan/phpstan": "1.12.33 || 2.2.9",
+                "phpstan/phpstan-phpunit": "1.4.2 || 2.0.18",
+                "phpstan/phpstan-strict-rules": "1.6.2 || 2.0.12",
+                "phpunit/phpunit": "8.5.54",
+                "rawr/phpunit-data-provider": "3.3.1",
+                "rector/rector": "1.2.10 || 2.6.2",
+                "rector/type-perfect": "1.0.0 || 2.1.4",
+                "squizlabs/php_codesniffer": "4.0.4"
+            },
+            "suggest": {
+                "ext-mbstring": "for parsing UTF-8 CSS"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "9.6.x-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/Rule/Rule.php",
+                    "src/RuleSet/RuleContainer.php"
+                ],
+                "psr-4": {
+                    "Sabberworm\\CSS\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Raphael Schweikert"
+                },
+                {
+                    "name": "Oliver Klee",
+                    "email": "github@oliverklee.de"
+                },
+                {
+                    "name": "Jake Hotson",
+                    "email": "jake.github@qzdesign.co.uk"
+                }
+            ],
+            "description": "Parser for CSS Files written in PHP",
+            "homepage": "https://www.sabberworm.com/blog/2010/6/10/php-css-parser",
+            "keywords": [
+                "css",
+                "parser",
+                "stylesheet"
+            ],
+            "support": {
+                "issues": "https://github.com/MyIntervals/PHP-CSS-Parser/issues",
+                "source": "https://github.com/MyIntervals/PHP-CSS-Parser/tree/v9.5.0"
+            },
+            "time": "2026-09-20T15:02:00+00:00",
+            "published-time": "2026-09-20T15:20:25+00:00"
+        },
+        {
             "name": "sendgrid/php-http-client",
             "version": "4.1.3",
             "source": {
@@ -7114,6 +7753,81 @@
             ],
             "time": "2026-12-11T14:29:01+00:00",
             "published-time": "2026-12-16T08:29:25+00:00"
+        },
+        {
+            "name": "symfony/html-sanitizer",
+            "version": "v7.4.27",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/html-sanitizer.git",
+                "reference": "7d07cc70e551171e48a9d74bdfaabdf823b0c6a0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/html-sanitizer/zipball/7d07cc70e551171e48a9d74bdfaabdf823b0c6a0",
+                "reference": "7d07cc70e551171e48a9d74bdfaabdf823b0c6a0",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "league/uri": "^6.5|^7.0",
+                "masterminds/html5": "^2.7.2",
+                "php": ">=8.2",
+                "symfony/deprecation-contracts": "^2.5|^3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\HtmlSanitizer\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Titouan Galopin",
+                    "email": "galopintitouan@gmail.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Provides an object-oriented API to sanitize untrusted HTML input for safe insertion into a document's DOM.",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "Purifier",
+                "html",
+                "sanitizer"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/html-sanitizer/tree/v7.4.27"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-12-15T18:49:26+00:00",
+            "published-time": "2026-12-16T08:29:51+00:00"
         },
         {
             "name": "symfony/http-foundation",

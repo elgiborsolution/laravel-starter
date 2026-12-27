@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use ElgiborSolution\Authentication\Models\MenuItem;
 use ESolution\Laravel2FA\Models\TwoFASetting;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -18,6 +20,8 @@ class AuthTest extends TestCase
             'form-builder data sources' => ['GET', 'api/data-source', 'FormBuilder.DataSources.View', [200]],
             'report-builder sources' => ['GET', 'api/advanced-reports/sources', 'Reports.Sources.View', [200]],
             'whatsapp templates' => ['GET', 'whatsapp/templates', 'WhatsApp.Templates.View', [200]],
+            'auth menus' => ['GET', 'api/menus', 'System.Menus.View', [200]],
+            'documents branding' => ['GET', 'api/documents/branding', 'Documents.Brandings.View', [200, 404]], // 404: no branding row yet
         ];
     }
 
@@ -114,5 +118,16 @@ class AuthTest extends TestCase
         $this->travel(20)->minutes();
         $res = $login()->assertOk();
         $this->postJson('api/login/two-factor', ['challenge' => $res->json('challenge'), 'code' => $this->lastMailedCode()])->assertOk();
+    }
+
+    public function test_menu_sync_stores_config_items_and_tree_follows_permissions(): void
+    {
+        $this->assertSame(0, Artisan::call('authentication:sync-menu'), Artisan::output());
+        $this->assertTrue(MenuItem::whereNull('tenant_id')->where('key', 'settings.roles')->exists());
+
+        $this->as($this->userWith(['System.Roles.Edit']), 'GET', 'api/me/menu')->assertOk()
+            ->assertJsonFragment(['key' => 'settings.roles'])
+            ->assertJsonMissing(['key' => 'settings.menus']);
+        $this->as($this->userWith(), 'GET', 'api/me/menu')->assertOk()->assertJsonMissing(['key' => 'settings']);
     }
 }

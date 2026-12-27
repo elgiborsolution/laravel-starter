@@ -65,4 +65,4 @@ Artisan::command('app:setup', function () {
     }
 
     return $this->call('db:seed', ['--force' => true]);
-})->purpose('APP_KEY (non-production only), Passport keys, migrate, personal access client, permissions + admin seed');
+})->purpose('APP_KEY (non-production only), Passport keys, migrate, personal access client, permissions + menu + admin seed');

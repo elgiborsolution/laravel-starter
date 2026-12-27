@@ -13,7 +13,7 @@ class PackageContractsTest extends TestCase
         $commands = Artisan::all();
         foreach (['2fa', 'accounting', 'approval', 'authentication', 'botpress', 'chatwoot', 'database-encryption',
             'gosend', 'laravel-email', 'datasources', 'inventory', 'loki', 'bca', 'bni', 'bri', 'advanced-reports',
-            'whatsapp'] as $name) {
+            'whatsapp', 'attachments', 'documents'] as $name) {
             $this->assertArrayHasKey("$name:install", $commands);
         }
     }
