@@ -156,12 +156,22 @@ Use the package for each of these; never hand-roll them in app code.
   inside the `DB::transaction` that saves the record (gapless; outside a transaction it throws
   `SequenceOutsideTransactionException`). Per tenant (`TenantResolver::current()`; jobs use `runAs()`). Never
   `max(number) + 1`. laravel-inventory numbers its own documents when `inventory.numbering.enabled` is true.
+  - Keep that transaction short (the counter row is locked until commit): number + save only, with retries
+    (`DB::transaction($fn, 3)`). Render/store the PDF and send notifications **after** it returns (or `->afterCommit()`),
+    as in `tests/Feature/Examples/InvoiceIssueTest.php`.
+  - Column: multi-tenant → `tenant_id` NOT NULL + `unique(['tenant_id', 'number'])` (each tenant has its own series, so
+    numbers repeat across tenants; a nullable `tenant_id` gives no uniqueness because NULLs are distinct). Single-tenant
+    apps: `unique('number')`.
+  - Tests: `RefreshDatabase` wraps every test in a transaction, so a call **without** `DB::transaction` passes in tests
+    and throws in production. Review for it; `tests/Feature/SequenceOutsideTransactionTest.php` shows the real
+    behaviour on a migrated database without the wrapping transaction.
 - **File uploads**: add `ElgiborSolution\Attachments\Concerns\HasAttachments` to the model, then
   `$model->attach($file, 'collection')` or the upload API (`POST api/attachments`: list the model in
   `attachments.attachables` and define the Gate `attachments.create`). Files go to the private `attachments` disk;
   downloads are signed URLs (`AttachmentManager::temporaryUrl()`) checked against the tenant and the Gate
-  `attachments.view` (`AppServiceProvider`: same tenant AND uploader or a `view` policy on the record; add a policy per
-  model). Direct-to-S3 uploads: `POST api/attachments/presign` returns a presigned POST form (`fields` + `file`), then
+  `attachments.view` (`AppServiceProvider`: same tenant AND the user may `view` the record the file belongs to; add a
+  policy per attachable model, without one nobody can download; the uploader gets no shortcut, so losing access to the
+  record removes access to its files). Authorize the record before `attach()`. Direct-to-S3 uploads: `POST api/attachments/presign` returns a presigned POST form (`fields` + `file`), then
   `POST api/attachments/{id}/complete`. Never the `public` disk.
 - **Invoice / receipt print**: `ElgiborSolution\Documents\Facades\Documents::make('invoice', $data)` →
   `->pdf()`, `->download()`, `->store($model, 'invoices')` (into attachments), `->escpos()` for thermal printers.
@@ -247,7 +257,7 @@ Rejection tests: `->withSecret('wrong')` / `->unsigned()` (WhatsApp), `->withTok
 | whatsapp-meta | `WhatsAppTest`, `whatsapp/` |
 | chatwoot / botpress | `ChatwootBotpressTest` |
 | delivery-gosend / email / loki-logging | `GoSendEmailLokiTest` (one method each), `gosend/`, `laravel-email/` |
-| attachments | `AttachmentsTest`, `ElgiborSolution\Attachments`, `config/attachments.php`, the `attachments` disk and Gate (`AppServiceProvider`), `tests/Models/Order.php` |
+| attachments | `AttachmentsTest`, `ElgiborSolution\Attachments`, `config/attachments.php`, the `attachments` disk and Gate (`AppServiceProvider`), `tests/Models/Order.php`, `tests/Policies/OrderPolicy.php` |
 | documents | `ElgiborSolution\Documents`, `Examples/InvoiceIssueTest`, `AuthTest::adminRoutes()` row |
 
 laravel-authentication (and Passport) is the base of the permission model and `tests/TestCase.php`; keep it.
@@ -310,6 +320,13 @@ bump the constraint, and run the tests on all three databases (CI does).
 3. Copy the `attachments` disk (`config/filesystems.php`), `config/attachments.php` and the `attachments.view` Gate
    (`AppServiceProvider`); add `authentication:sync-menu` next to `sync-permissions` in your seeder / deploy.
 4. `php artisan authentication:sync-permissions && php artisan authentication:sync-menu`, `composer test`.
+5. Notes:
+   - inventory 4.5's migration adds `inv_documents.document_no` with a unique index per organization. PostgreSQL builds
+     it `CONCURRENTLY` (re-runnable after an interruption); on MySQL/MariaDB it is online but takes a brief metadata lock
+     that waits for open transactions, and can be slow on a big `inv_documents`: run it outside peak hours.
+   - laravel-documents caches fonts in `storage/fonts/documents` (`DOCUMENTS_FONT_CACHE`): it must be writable by the
+     web and queue users; add `/storage/fonts` to `.gitignore`.
+   - The menu config is optional: without `menu` items `sync-menu` stores nothing and `api/me/menu` returns an empty tree.
 
 **From templates before 2026-12-26:**
 

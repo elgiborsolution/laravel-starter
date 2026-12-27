@@ -50,11 +50,16 @@ commands and events that exist there or in `vendor/<package>/src`.
   work in `runAs($tenantId, fn () => ...)`. Never inject `TenantResolver` into a singleton.
 - Document numbers: `ElgiborSolution\Support\Numbering\Sequence::next('INV/{YEAR}/{MONTH}/{SEQ:4}', date: $date)` inside
   the `DB::transaction` that saves the record (gapless, per tenant; jobs inside `runAs()`). Never `max()+1`, `count()+1`
-  or a hand-made counter table. Inventory documents: enable `inventory.numbering.enabled` instead.
+  or a hand-made counter table. Inventory documents: enable `inventory.numbering.enabled` instead. Keep the transaction
+  short (number + save, `DB::transaction($fn, 3)`); render/store PDFs and notify after commit (or `->afterCommit()`).
+  Column: multi-tenant `tenant_id` NOT NULL + `unique(['tenant_id', 'number'])`; single-tenant `unique('number')`.
+  `RefreshDatabase` hides a missing `DB::transaction` (tests pass, production throws
+  `SequenceOutsideTransactionException`): check every `Sequence::next()` call site for its transaction.
 - Files: `HasAttachments` on the model + `$model->attach($file, 'collection')` or `POST api/attachments` (model in
   `attachments.attachables`, Gate `attachments.create`). Disk `attachments` (private). Downloads only through
-  `AttachmentManager::temporaryUrl()` (signed, tenant + Gate `attachments.view` in `AppServiceProvider`; add a `view`
-  policy per attachable model). Never the `public` disk, `Storage::url()`, or a user filename in a path. Direct S3
+  `AttachmentManager::temporaryUrl()` (signed, tenant + Gate `attachments.view` in `AppServiceProvider`: access follows
+  the record's `view` policy, no uploader shortcut; add a policy per attachable model). Authorize the record before
+  `attach()`. Never the `public` disk, `Storage::url()`, or a user filename in a path. Direct S3
   upload: `POST api/attachments/presign` (presigned POST form) then `POST api/attachments/{id}/complete`.
 - Invoice / receipt / quotation / delivery note / PO print: `Documents::make($type, $data)` (laravel-documents) →
   `pdf()` / `download()` / `store($model, 'invoices')` / `escpos()`. No hand-built dompdf HTML in app code.

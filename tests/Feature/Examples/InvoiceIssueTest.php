@@ -33,17 +33,18 @@ class InvoiceIssueTest extends TestCase
         $mail = SendGridFake::fake();
         WhatsappAccount::factory()->default()->create(['tenant_id' => '1']);
 
-        // A job or command has no request: name the tenant with runAs(). Sequence::next() must run in a transaction.
-        $order = app(TenantResolver::class)->runAs('1', fn () => DB::transaction(function () {
-            $number = Sequence::next(self::FORMAT, date: Carbon::parse('2026-12-27'));
-            $order = Order::create(['invoice_no' => $number, 'amount' => '15540000.00']);
+        // A job or command has no request: name the tenant with runAs(). Keep the transaction short: only the number
+        // and the row. Sequence::next() must run inside it (the counter row stays locked until commit).
+        $order = app(TenantResolver::class)->runAs('1', fn () => DB::transaction(fn () => Order::create([
+            'tenant_id' => '1',
+            'invoice_no' => Sequence::next(self::FORMAT, date: Carbon::parse('2026-12-27')),
+            'amount' => '15540000.00',
+        ]), 3));
 
-            $doc = Documents::make('invoice', ['number' => $number] + SampleData::for('invoice'));
-            $this->assertStringStartsWith('%PDF', $doc->pdf());
-            $doc->store($order, 'invoices');
-
-            return $order;
-        }));
+        // After commit: render + store the PDF (slow) and notify, outside the locked transaction.
+        $doc = Documents::make('invoice', ['number' => $order->invoice_no] + SampleData::for('invoice'));
+        $this->assertStringStartsWith('%PDF', $doc->pdf());
+        app(TenantResolver::class)->runAs('1', fn () => $doc->store($order, 'invoices'));
 
         $this->assertSame('INV/2026/12/0001', $order->invoice_no);
         $files->assertStored('invoices');
@@ -79,5 +80,18 @@ class InvoiceIssueTest extends TestCase
 
         $this->assertSame(['INV/2026/12/0001', 'INV/2026/12/0002'], $numbers);
         $this->assertSame('INV/2026/12/0001', $tenants->runAs('2', fn () => DB::transaction(fn () => Sequence::next(self::FORMAT, date: $date))));
+    }
+
+    public function test_each_tenant_numbers_its_own_invoices_without_a_unique_clash(): void
+    {
+        $issue = fn (string $tenant) => app(TenantResolver::class)->runAs($tenant, fn () => DB::transaction(fn () => Order::create([
+            'tenant_id' => $tenant,
+            'invoice_no' => Sequence::next(self::FORMAT, date: Carbon::parse('2026-12-27')),
+            'amount' => '100.00',
+        ]), 3));
+
+        $this->assertSame('INV/2026/12/0001', $issue('1')->invoice_no);
+        $this->assertSame('INV/2026/12/0001', $issue('2')->invoice_no); // unique (tenant_id, invoice_no)
+        $this->assertSame('INV/2026/12/0002', $issue('1')->invoice_no);
     }
 }

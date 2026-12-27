@@ -11,6 +11,6 @@ return [
         ['key' => 'settings.roles', 'label' => 'Roles', 'parent' => 'settings', 'url' => '/settings/roles',
             'permission' => 'System.Roles.Edit'],
         ['key' => 'settings.menus', 'label' => 'Menus', 'parent' => 'settings', 'url' => '/settings/menus',
-            'permission' => ['System.Menus.Edit', 'System.Menus.Manage']],
+            'permission' => ['System.Menus.View', 'System.Menus.Edit', 'System.Menus.Manage']],
     ],
 ];

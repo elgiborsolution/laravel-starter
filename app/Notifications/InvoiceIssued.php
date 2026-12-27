@@ -13,7 +13,12 @@ use Illuminate\Notifications\Notification;
  * (laravel-email). Both send through the packages' own senders, so delivery status, webhooks and suppressions keep
  * working. Queued: no provider HTTP call in the request. Failures fire NotificationFailed with the package code.
  *
- *   $user->notify(new InvoiceIssued($invoice->number, $invoice->tenant_id));
+ * Send after the invoice is committed (a queued job could otherwise run before the row exists, or for a rolled-back
+ * number): call notify() after DB::transaction() returns, or mark it ->afterCommit() when sent inside one.
+ *
+ *   $invoice = DB::transaction(fn () => Invoice::create([... 'number' => Sequence::next(...)]), 3);
+ *   $customer->notify(new InvoiceIssued($invoice->number, $invoice->tenant_id));
+ *   // inside a transaction: $customer->notify((new InvoiceIssued($number, $tenant))->afterCommit());
  *   Notification::route('whatsapp', '0812-3456-7890')->route('esolution-email', 'ana@example.com')->notify(...);
  */
 class InvoiceIssued extends Notification implements ShouldQueue

@@ -25,8 +25,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // laravel-attachments denies every download until this Gate exists. The package already answers 404 for
         // another tenant's file; the tenant check is repeated so the Gate stays safe wherever it is reused.
-        // Allowed: the uploader, or whoever your policy lets `view` the record the file belongs to
-        // (add a policy per attachable model; without one only the uploader gets the file).
+        // Access follows the record the file belongs to: add a policy with `view` per attachable model. No uploader
+        // shortcut: a user who loses access to the record also loses its files. No policy = nobody gets the file.
         Gate::define('attachments.view', function (User $user, Attachment $attachment): bool {
             $tenants = app(TenantResolver::class);
             $tenant = $attachment->tenant_id;
@@ -35,8 +35,7 @@ class AppServiceProvider extends ServiceProvider
                 return false;
             }
 
-            return $attachment->uploaded_by === (string) $user->getKey()
-                || ($attachment->attachable !== null && $user->can('view', $attachment->attachable));
+            return $attachment->attachable !== null && $user->can('view', $attachment->attachable);
         });
     }
 }
