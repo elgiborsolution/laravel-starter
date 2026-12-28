@@ -148,9 +148,9 @@ which runs both and re-grants Administrator).
   | `advanced-reports:run-schedules` | every minute (registered by the package itself) | report-builder |
 
   Remove the lines of packages you remove.
-- Dev only: `elgibor-solution/laravel-module-kit` ^1.0 (`php artisan esol:make-module`, see
+- Dev only: `elgibor-solution/laravel-module-kit` ^1.1 (`php artisan esol:make-module`, see
   [Generate a module in 5 minutes](#generate-a-module-in-5-minutes)). Install it with
-  `composer require --dev elgibor-solution/laravel-module-kit:^1.0`.
+  `composer require --dev elgibor-solution/laravel-module-kit:^1.1`.
 
 ## Recipes
 
@@ -384,7 +384,7 @@ bump the constraint, and run the tests on all three databases (CI does).
 
 1. `composer require e-solution/laravel-approval-flow:^2.1 elgibor-solution/laravel-support:^1.3
    elgibor-solution/laravel-authentication:^3.2 elgibor-solution/laravel-form-builder:^3.0.1 -W`. Then, for the generator,
-   `composer require --dev elgibor-solution/laravel-module-kit:^1.0`.
+   `composer require --dev elgibor-solution/laravel-module-kit:^1.1`.
 2. `php artisan migrate` (approval-flow `options` columns and the `returned` state, `elgibor_lifecycle_history`,
    `user_provisions` / `user_activations`, form-builder `api_permissions` index), then
    `php artisan authentication:sync-permissions`.

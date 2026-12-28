@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: elgiborsolution/laravel-module-kit
-          ref: 2b8a48f2bb747f1158d4761fc1dddd242b14d2a7  # tag 1.0.0 (composer.lock)
+          ref: 6466ae663ae5647410bdc2076f39be1047541e91  # tag 1.1.0 (composer.lock)
           path: .module-kit
           persist-credentials: false
       - name: Generate the example module and run its tests

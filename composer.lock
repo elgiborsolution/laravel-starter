@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3d29186b5984b1a13ef8b760c60ae14f",
+    "content-hash": "0ce20039986898ad90b4017718c76e56",
     "packages": [
         {
             "name": "brick/math",
@@ -10292,16 +10292,16 @@
     "packages-dev": [
         {
             "name": "elgibor-solution/laravel-module-kit",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-module-kit.git",
-                "reference": "2b8a48f2bb747f1158d4761fc1dddd242b14d2a7"
+                "reference": "6466ae663ae5647410bdc2076f39be1047541e91"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-module-kit/zipball/2b8a48f2bb747f1158d4761fc1dddd242b14d2a7",
-                "reference": "2b8a48f2bb747f1158d4761fc1dddd242b14d2a7",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-module-kit/zipball/6466ae663ae5647410bdc2076f39be1047541e91",
+                "reference": "6466ae663ae5647410bdc2076f39be1047541e91",
                 "shasum": ""
             },
             "require": {
@@ -10353,10 +10353,10 @@
             ],
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-module-kit/issues",
-                "source": "https://github.com/elgiborsolution/laravel-module-kit/tree/1.0.0"
+                "source": "https://github.com/elgiborsolution/laravel-module-kit/tree/1.1.0"
             },
-            "time": "2026-12-28T05:18:57+00:00",
-            "published-time": "2026-12-28T10:37:57+00:00"
+            "time": "2026-12-28T14:29:04+00:00",
+            "published-time": "2026-12-28T14:29:12+00:00"
         },
         {
             "name": "fakerphp/faker",
