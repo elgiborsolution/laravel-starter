@@ -234,7 +234,7 @@ example. The full spec format and the generated HTTP contract are in
    403 per permission, cross-tenant 404, validation, per-tenant unique, filters, the query-count guard, export,
    attachments, lifecycle and the whole approval flow. CI generates `modules/salesman.yaml` and runs these tests
    on SQLite, MySQL and PostgreSQL.
-5. **Frontend.** `@elgiborsolution/ui` 0.5.0 (publishing) adds an Angular schematic that reads the same spec. In the
+5. **Frontend.** `@elgiborsolution/ui` 0.5.0 adds an Angular schematic that reads the same spec. In the
    Angular workspace, with the spec copied there:
    `ng generate @elgiborsolution/ui:module --spec modules/salesman.yaml --path src/app/salesmen`. It generates
    the list (a tab per status), form, detail with the approval panel and lifecycle actions, API service, routes,
