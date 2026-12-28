@@ -11,6 +11,7 @@ class RouteSurfaceTest extends TestCase
     private const PUBLIC_ALLOW = [
         '#^(up|/)$#', '#^storage/#', '#^oauth/#',                       // framework / passport
         '#^api/login(/two-factor)?$#',                                    // laravel-auth
+        '#^api/activate(/resend)?$#',                                     // laravel-auth 3.2 activation code (throttled)
         '#^(api/bni/\{tenantId\}/snap/|bni/(qris|va)/)#',                 // BNI callbacks + b2b token
         '#^bri/(\{tenant\}/)?(snap|qris)/#',                              // BRI callbacks + b2b token
         '#^whatsapp/webhook$#', '#^gosend/webhook$#',                     // webhooks
