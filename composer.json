@@ -38,7 +38,7 @@
         "nesbot/carbon": "^3.17"
     },
     "require-dev": {
-        "elgibor-solution/laravel-module-kit": "^1.0",
+        "elgibor-solution/laravel-module-kit": "^1.1",
         "fakerphp/faker": "^1.23",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
