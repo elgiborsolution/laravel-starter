@@ -85,5 +85,7 @@ jobs:
           DB_CONNECTION=sqlite DB_DATABASE="$gen_db" php artisan migrate --force --quiet
           DB_CONNECTION=sqlite DB_DATABASE="$gen_db" php artisan esol:make-module modules/salesman.yaml
           DB_CONNECTION=sqlite DB_DATABASE="$gen_db" php artisan esol:make-module modules/salesman.yaml | tee second-run.txt
-          if grep -Eq '\| (create|overwrite) ' second-run.txt; then echo "second esol:make-module run is not a no-op" >&2; exit 1; fi
+          # Any plan row other than "unchanged" (create/overwrite/register/...) means the re-run is not a no-op.
+          grep -q '^| unchanged ' second-run.txt || { echo "second esol:make-module run printed no plan" >&2; exit 1; }
+          if grep -E '^\| [a-z]+ ' second-run.txt | grep -vq '^| unchanged '; then echo "second esol:make-module run is not a no-op" >&2; exit 1; fi
           php artisan test --compact tests/Feature/Modules
