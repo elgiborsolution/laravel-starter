@@ -109,10 +109,5 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true,
-    "repositories": [{
-        "name": "module-kit",
-        "type": "vcs",
-        "url": "https://github.com/elgiborsolution/laravel-module-kit"
-    }]
+    "prefer-stable": true
 }

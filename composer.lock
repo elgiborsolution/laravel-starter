@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9c6b0bd9e7ac19e56a62ee8adc6c39e0",
+    "content-hash": "3d29186b5984b1a13ef8b760c60ae14f",
     "packages": [
         {
             "name": "brick/math",
@@ -10325,13 +10325,13 @@
             },
             "type": "library",
             "extra": {
-                "branch-alias": {
-                    "dev-main": "1.x-dev"
-                },
                 "laravel": {
                     "providers": [
                         "ElgiborSolution\\ModuleKit\\ModuleKitServiceProvider"
                     ]
+                },
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
                 }
             },
             "autoload": {
@@ -10339,24 +10339,7 @@
                     "ElgiborSolution\\ModuleKit\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "ElgiborSolution\\ModuleKit\\Tests\\": "tests/",
-                    "App\\Models\\": "tests/Fixtures/app/Models/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "analyse": [
-                    "phpstan analyse --memory-limit=1G"
-                ],
-                "lint": [
-                    "@php vendor/bin/esol-lint readme README.md",
-                    "@php vendor/bin/esol-lint money src"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "Apache-2.0"
             ],
@@ -10369,10 +10352,11 @@
                 "scaffolding"
             ],
             "support": {
-                "source": "https://github.com/elgiborsolution/laravel-module-kit/tree/1.0.0",
-                "issues": "https://github.com/elgiborsolution/laravel-module-kit/issues"
+                "issues": "https://github.com/elgiborsolution/laravel-module-kit/issues",
+                "source": "https://github.com/elgiborsolution/laravel-module-kit/tree/1.0.0"
             },
-            "time": "2026-12-28T05:18:57+00:00"
+            "time": "2026-12-28T05:18:57+00:00",
+            "published-time": "2026-12-28T10:37:57+00:00"
         },
         {
             "name": "fakerphp/faker",
