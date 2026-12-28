@@ -11,25 +11,25 @@
     "license": "Apache-2.0",
     "require": {
         "php": "^8.3",
-        "e-solution/laravel-approval-flow": "^2.0",
+        "e-solution/laravel-approval-flow": "^2.1",
         "elgibor-solution/laravel-2fa": "^2.3",
         "elgibor-solution/laravel-accounting": "^4.0",
         "elgibor-solution/laravel-attachments": "^1.0",
-        "elgibor-solution/laravel-authentication": "^3.1",
+        "elgibor-solution/laravel-authentication": "^3.2",
         "elgibor-solution/laravel-botpress": "^3.0",
         "elgibor-solution/laravel-chatwoot": "^3.0",
         "elgibor-solution/laravel-database-encryption": "^3.0",
         "elgibor-solution/laravel-delivery-gosend": "^3.0",
         "elgibor-solution/laravel-documents": "^1.0",
         "elgibor-solution/laravel-email": "^3.1",
-        "elgibor-solution/laravel-form-builder": "^3.0",
+        "elgibor-solution/laravel-form-builder": "^3.0.1",
         "elgibor-solution/laravel-inventory": "^4.5",
         "elgibor-solution/laravel-loki-logging": "^3.0",
         "elgibor-solution/laravel-payment-bca": "^2.4",
         "elgibor-solution/laravel-payment-bni": "^3.0",
         "elgibor-solution/laravel-payment-bri": "^4.0",
         "elgibor-solution/laravel-report-builder": "^3.0",
-        "elgibor-solution/laravel-support": "^1.2",
+        "elgibor-solution/laravel-support": "^1.3",
         "elgibor-solution/laravel-whatsapp-meta": "^3.1",
         "laravel/framework": "^12.0",
         "laravel/passport": "^13",
@@ -38,6 +38,7 @@
         "nesbot/carbon": "^3.17"
     },
     "require-dev": {
+        "elgibor-solution/laravel-module-kit": "^1.0",
         "fakerphp/faker": "^1.23",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
@@ -108,5 +109,10 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [{
+        "name": "module-kit",
+        "type": "vcs",
+        "url": "https://github.com/elgiborsolution/laravel-module-kit"
+    }]
 }

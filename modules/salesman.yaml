@@ -1,0 +1,49 @@
+# Example module spec, copied from laravel-module-kit 1.0.0 tests/Fixtures/specs/salesman.yaml.
+# Spec format: vendor/elgibor-solution/laravel-module-kit/resources/module-spec.schema.json (version 1).
+# Its lookups need App\Models\Company and App\Models\Branch (each with HasFactory); this starter does not ship
+# them. Add your own, or copy laravel-module-kit's fixture/ folder (README "Generate a module in 5 minutes").
+version: 1
+module: DataSales            # permission Module segment (StudlyCase)
+resource: Salesmen           # permission Resource segment (plural StudlyCase)
+model: Salesman
+table: salesmen
+label: { singular: Salesman, plural: Salesman }
+tenant: true                 # tenant_id string(64) NOT NULL default '' + TenantResolver scoping
+number: { field: code, format: 'SLS/{YEAR}/{SEQ:5}' }       # Sequence, assigned on create (or on: approved)
+fields:
+  - { name: nik, type: string, length: 16, rules: [required, 'digits:16'], unique: true, label: NIK, list: true, search: true }
+  - { name: name, type: string, length: 100, rules: [required], list: true, search: true, sort: true }
+  - { name: phone, type: phone, rules: [required], unique: true, list: true }
+  - { name: email, type: email, rules: [required], unique: true }   # users.email is NOT NULL (provision_user)
+  - { name: birth_date, type: date }
+  - { name: gender, type: enum, options: { L: Laki-laki, P: Perempuan }, filter: true }
+  - { name: company_id, type: lookup, lookup: { model: App\Models\Company, label: name }, rules: [required], filter: true }
+  - { name: branch_id, type: lookup, lookup: { model: App\Models\Branch, label: name, depends_on: company_id }, filter: true }
+  - { name: ktp_village, type: region, level: subdistrict }
+  - { name: notes, type: text }
+attachments:
+  - { name: ktp, label: Foto KTP, required: true, mimes: [jpg, png, pdf], max_kb: 4096 }
+  - { name: selfie, label: Foto Selfie, required: true, mimes: [jpg, png], max_kb: 4096 }
+workflow:                    # approval-flow 2.1
+  submit_on_create: true
+  stages:
+    - { key: hrd, label: Validasi HRD, permission: ApproveHrd, approvers: { type: permission },
+        checklist: [ktp, selfie, nik, name], reason_required_on_reject: true, allow_return: true }
+    - { key: admin, label: Approval Admin, permission: ApproveAdmin, approvers: { type: requester_superior } }
+lifecycle:                   # support HasLifecycle, applies after approval
+  field: status
+  initial: active
+  transitions:
+    - { action: Idle, from: [active], to: idle, reason_required: true }
+    - { action: Activate, from: [idle], to: active }
+    - { action: Resign, from: [active, idle], to: resigned, reason_required: true }
+on_approved:
+  provision_user: { phone_number: phone, name: name, email: email,   # users column: Salesman field
+    roles: [Salesman], activation_channels: [whatsapp, esolution-email] }
+notifications:
+  submitted: { to: approvers, channels: [database] }
+  approved:  { to: requester, channels: [database, whatsapp] }
+  rejected:  { to: requester, channels: [database, whatsapp] }
+  returned:  { to: requester, channels: [database, whatsapp] }
+export: [csv]
+menu: { parent: Team, label: Pendaftaran Salesman, icon: user-plus }

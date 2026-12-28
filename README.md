@@ -15,15 +15,15 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
 
   | Package | Version | Notes |
   |---|---|---|
-  | `elgibor-solution/laravel-support` | ^1.2 | shared contracts: response envelope, `TenantResolver`, `PaymentReceived`, `LegacyConfig`, `Sequence` document numbers |
-  | `elgibor-solution/laravel-authentication` | ^3.1 | login, `/api/me`, roles, permissions (`Gate::before` resolves `Module.Resource.Action`), menu (`/api/me/menu`, `authentication:sync-menu`) |
+  | `elgibor-solution/laravel-support` | ^1.3 | shared contracts: response envelope, `TenantResolver`, `PaymentReceived`, `LegacyConfig`, `Sequence` document numbers, `HasLifecycle` status lifecycle, `IndonesianRegionCode` rule |
+  | `elgibor-solution/laravel-authentication` | ^3.2 | login, `/api/me`, roles, permissions (`Gate::before` resolves `Module.Resource.Action`), menu (`/api/me/menu`, `authentication:sync-menu`), `UserProvisioner` + activation codes (`POST api/activate`) |
   | `elgibor-solution/laravel-attachments` | ^1.0 | private tenant-scoped files, signed downloads (disk `attachments`, Gate `attachments.view`) |
   | `elgibor-solution/laravel-documents` | ^1.0 | invoice / receipt / quotation / delivery note / PO to HTML, PDF (dompdf), ESC/POS |
   | `elgibor-solution/laravel-2fa` | ^2.3 | two-factor login challenge |
   | `elgibor-solution/laravel-accounting` | ^4.0 | GL, journals, fiscal close |
   | `elgibor-solution/laravel-inventory` | ^4.5 | stock, costing, kits, transfers; accounting + approval bridges; opt-in auto-numbering (`inventory.numbering`) |
-  | `e-solution/laravel-approval-flow` | ^2.0 | approval workflows (note the `e-solution` vendor) |
-  | `elgibor-solution/laravel-form-builder` | ^3.0 | data sources (MySQL/PostgreSQL only) |
+  | `e-solution/laravel-approval-flow` | ^2.1 | approval workflows (note the `e-solution` vendor): checklist, return for revision + resubmit, per-step permission, timeline `GET api/approval/subjects/{type}/{id}` |
+  | `elgibor-solution/laravel-form-builder` | ^3.0.1 | data sources (MySQL/PostgreSQL only); 3.0.1 enforces each API Builder config's `permission` |
   | `elgibor-solution/laravel-report-builder` | ^3.0 | reports, exports (`maatwebsite/excel` installed for xlsx) |
   | `elgibor-solution/laravel-database-encryption` | ^3.0 | encrypted model attributes |
   | `elgibor-solution/laravel-payment-bni` | ^3.0 | VA + QRIS SNAP callbacks, `BniBillingPaid` implements `PaymentReceived` (publish-only migrations) |
@@ -148,6 +148,10 @@ which runs both and re-grants Administrator).
   | `advanced-reports:run-schedules` | every minute (registered by the package itself) | report-builder |
 
   Remove the lines of packages you remove.
+- Dev only: `elgibor-solution/laravel-module-kit` ^1.0 (`php artisan esol:make-module`, see
+  [Generate a module in 5 minutes](#generate-a-module-in-5-minutes)). It is not on Packagist yet, so
+  `composer.json` installs it from a VCS repository entry (`repositories.module-kit`, GitHub). Drop that entry once
+  the package is on Packagist.
 
 ## Recipes
 
@@ -185,6 +189,70 @@ Use the package for each of these; never hand-roll them in app code.
   'esolution-email']`, `toWhatsApp()` returning `WhatsAppMessage` (pass `->tenant($key)` for queued multi-tenant
   sends) and `toEsolutionEmail()` returning `EmailMessage` (`app/Notifications/InvoiceIssued.php`). Notifiables route
   with `routeNotificationForWhatsApp()` / `routeNotificationForEsolutionEmail()` (or the `email` attribute).
+
+## Generate a module in 5 minutes
+
+A CRUD + approval + lifecycle module (like a "Pendaftaran Salesman Baru" registration) comes from one YAML spec:
+`php artisan esol:make-module` (laravel-module-kit, dev dependency) writes the migration, model, factory,
+FormRequests, controller, API resource, policy, routes, config (permissions + menu), notifications, approval
+listener, workflow seeder, feature tests and an OpenAPI fragment. The generated code is plain Laravel on the
+package primitives and is committed and reviewed like any other code. `modules/salesman.yaml` is a complete
+example. The full spec format and the generated HTTP contract are in
+`vendor/elgibor-solution/laravel-module-kit/README.md`. The JSON Schema is
+`vendor/elgibor-solution/laravel-module-kit/resources/module-spec.schema.json`.
+
+1. **Spec.** Copy `modules/salesman.yaml` to `modules/<name>.yaml` and edit it: `module`/`resource` (permission
+   segments), `model`, `table`, `fields`, `attachments`, `workflow.stages`, `lifecycle`, `on_approved.provision_user`,
+   `notifications`, `menu`. Every `type: lookup` model must exist and have a factory (`HasFactory`) before you
+   generate. The example needs `App\Models\Company` and `App\Models\Branch`, which this starter does not ship: write
+   your own, or copy laravel-module-kit's `fixture/app` and `fixture/database` folders (from the GitHub repository;
+   they are not in the Composer package).
+2. **Check, then generate.** `provision_user` is checked against the `users` table, so migrate first:
+
+   ```bash
+   php artisan migrate
+   php artisan esol:make-module modules/salesman.yaml --dry-run   # validates the whole spec, lists files, writes nothing
+   php artisan esol:make-module modules/salesman.yaml             # writes the files, registers the provider in bootstrap/providers.php
+   ```
+
+   Spec errors carry their path (`fields[7].lookup.depends_on: ...`). A second run writes nothing. A file you have
+   edited is only overwritten with `--force`.
+3. **Migrate, permissions, menu, workflow.**
+
+   ```bash
+   php artisan migrate
+   php artisan authentication:sync-permissions
+   php artisan authentication:sync-menu
+   php artisan db:seed --class=SalesmanWorkflowSeeder   # only when the spec has a workflow
+   ```
+
+   `menu.parent` must name an existing menu item key (`Team` becomes `team`). Otherwise `sync-menu` warns and shows the item at
+   the top level. Grant the new permissions (`DataSales.Salesmen.View`, `...ApproveHrd`, `...Idle`, ...) to roles.
+   A `requester_superior` stage needs `ESolution\ApprovalFlow\ApprovalFlow::resolveSuperiorUsing(fn (string
+   $requesterId, ...) => ...)` in `AppServiceProvider::boot()` (the command reminds you).
+4. **Tests.** `php artisan test tests/Feature/Modules` (or `--filter=SalesmanTest`). The generated test covers auth,
+   403 per permission, cross-tenant 404, validation, per-tenant unique, filters, the query-count guard, export,
+   attachments, lifecycle and the whole approval flow. CI generates `modules/salesman.yaml` and runs these tests
+   on SQLite, MySQL and PostgreSQL.
+5. **Frontend.** `@elgiborsolution/ui` 0.5.0 (publishing) adds an Angular schematic that reads the same spec. In the
+   Angular workspace, with the spec copied there:
+   `ng generate @elgiborsolution/ui:module --spec modules/salesman.yaml --path src/app/salesmen`. It generates
+   the list (a tab per status), form, detail with the approval panel and lifecycle actions, API service, routes,
+   guard and specs.
+
+**Approval events: outbox or `events.sync`.** The generated approval listener (lifecycle start, user
+provisioning, notifications) receives approval-flow events. By default (`approval-flow.events.sync` = false)
+they go through the outbox, so the scheduler must run `approval:process-outbox` (already in `routes/console.php`,
+every minute). Until it runs, an approved record stays without lifecycle state or user account. Set `'events' =>
+['sync' => true]` in `config/approval-flow.php` to dispatch them in-process right after the commit. The outbox
+row is still written and retried by the worker if a listener throws, so keep the schedule either way.
+
+**Customising.** Put business rules the spec cannot express in your own classes: listeners on the package events
+(`ElgiborSolution\Support\Lifecycle\LifecycleTransitioned`, `ESolution\ApprovalFlow\Events\ApprovalCompleted` /
+`ApprovalRejected` / `ApprovalReturned`, `ElgiborSolution\Authentication\Events\UserProvisioned`), observers, or extra routes in your own files. Generated files carry a
+`Generated by esol:make-module` line. Regenerating with `--force` rewrites them whole, so any edit you make in
+one is yours to carry forward (review `git diff`). After a migration has shipped, change the schema with a new
+migration, not by regenerating.
 
 ## Tests
 
@@ -312,6 +380,21 @@ re-publishing it is safe.) A new major (or Laravel 13) is a deliberate change: r
 bump the constraint, and run the tests on all three databases (CI does).
 
 ### Apps started from an older version of this template
+
+**From the 2026-12-27 template (Phase E module generator, 2026-12-28):**
+
+1. `composer require e-solution/laravel-approval-flow:^2.1 elgibor-solution/laravel-support:^1.3
+   elgibor-solution/laravel-authentication:^3.2 elgibor-solution/laravel-form-builder:^3.0.1 -W`. For the generator,
+   copy the `module-kit` VCS repository entry from this `composer.json`, then
+   `composer require --dev elgibor-solution/laravel-module-kit:^1.0`.
+2. `php artisan migrate` (approval-flow `options` columns and the `returned` state, `elgibor_lifecycle_history`,
+   `user_provisions` / `user_activations`, form-builder `api_permissions` index), then
+   `php artisan authentication:sync-permissions`.
+3. Allow-list `POST api/activate` and `POST api/activate/resend` (public, rate-limited) if you keep a route-surface
+   test like `tests/Feature/RouteSurfaceTest.php`.
+4. Behaviour changes to check: form-builder API Builder configs with a `permission` now require it at runtime;
+   approval-flow gives no task to approvers of another tenant and answers stale actions with 409; login refuses
+   users with a pending activation. Each package's `UPGRADE.md` has the details.
 
 **From the 2026-12-26 template (Phase D building blocks, 2026-12-27):**
 
