@@ -3,12 +3,15 @@
 namespace Tests\Feature;
 
 use ESolution\Inventory\Contracts\AccountingBridge;
+use ESolution\Inventory\Contracts\ApprovalBridge;
 use ESolution\Inventory\DTO\DocumentData;
 use ESolution\Inventory\DTO\LineData;
 use ESolution\Inventory\DTO\TransferData;
 use ESolution\Inventory\Facades\Inventory;
 use ESolution\Inventory\Services\InventoryManager;
 use ESolution\Inventory\Services\PostingEngine;
+use ESolution\Inventory\Services\TransferReversalService;
+use ESolution\Inventory\Support\ApprovalPackageInspector;
 use ESolution\LaravelAccounting\Database\Seeders\AccountingSeeder;
 use ESolution\LaravelAccounting\Models\JournalEntry;
 use Illuminate\Support\Facades\DB;
@@ -59,8 +62,8 @@ class KitAccountingTest extends TestCase
         $sums = DB::table('acc_journal_entry_details')->where('journal_entry_id', $j->id)->selectRaw('SUM(debit) d, SUM(credit) c')->first();
         $this->assertSame(0, bccomp((string) $sums->d, (string) $sums->c, 2), "unbalanced {$sums->d}/{$sums->c}");
         // COGS = 3 kits x (2 x 1000.10 + 1 x 2500.00) = 13500.60
-        $cogs = DB::table('acc_journal_entry_details as d')->join('acc_accounts as a', 'a.id', '=', 'd.account_id')
-            ->where('d.journal_entry_id', $j->id)->where('a.code', '5001')->sum('d.debit');
+        $cogs = DB::table('acc_journal_entry_details')->where('journal_entry_id', $j->id)
+            ->where('account_id', $this->roleAccount('beban_pokok_penjualan'))->sum('debit');
         $this->assertSame(0, bccomp((string) $cogs, '13500.60', 2), "COGS $cogs");
 
         // shortcut: Inventory::syncAccounting() refuses to run inside RefreshDatabase's transaction, so retry idempotency is not exercised here.
@@ -71,8 +74,8 @@ class KitAccountingTest extends TestCase
     public function test_kit_transfer_without_accounting_moves_components_and_conserves_value(): void
     {
         // shortcut: approval-flow is installed in this host, which alone blocks transfer(); force the approval bridge off.
-        app()->instance(\ESolution\Inventory\Support\ApprovalPackageInspector::class, new \ESolution\Inventory\Support\ApprovalPackageInspector(false));
-        foreach ([\ESolution\Inventory\Contracts\ApprovalBridge::class, AccountingBridge::class, PostingEngine::class, InventoryManager::class, \ESolution\Inventory\Services\TransferReversalService::class] as $c) {
+        app()->instance(ApprovalPackageInspector::class, new ApprovalPackageInspector(false));
+        foreach ([ApprovalBridge::class, AccountingBridge::class, PostingEngine::class, InventoryManager::class, TransferReversalService::class] as $c) {
             app()->forgetInstance($c);
         }
         Facade::clearResolvedInstance('inventory.manager');

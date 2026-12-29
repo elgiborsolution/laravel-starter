@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0ce20039986898ad90b4017718c76e56",
+    "content-hash": "10d0ef2567c11e1e8bc162d331a1847b",
     "packages": [
         {
             "name": "brick/math",
@@ -1187,16 +1187,16 @@
         },
         {
             "name": "elgibor-solution/laravel-accounting",
-            "version": "4.0.0",
+            "version": "dev-next/5.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/elgiborsolution/laravel-accounting.git",
-                "reference": "fe3f3339a840ce1c8c0223dd155d658b4628a014"
+                "url": "https://github.com/elgiborsolution/laravel-accounting",
+                "reference": "96b14569e6dea4ca23e8c97f7fa5add06d964fe2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-accounting/zipball/fe3f3339a840ce1c8c0223dd155d658b4628a014",
-                "reference": "fe3f3339a840ce1c8c0223dd155d658b4628a014",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-accounting/zipball/96b14569e6dea4ca23e8c97f7fa5add06d964fe2",
+                "reference": "96b14569e6dea4ca23e8c97f7fa5add06d964fe2",
                 "shasum": ""
             },
             "require": {
@@ -1215,23 +1215,41 @@
             "type": "library",
             "extra": {
                 "laravel": {
-                    "aliases": {
-                        "Accounting": "ESolution\\LaravelAccounting\\Facades\\Accounting"
-                    },
                     "providers": [
                         "ESolution\\LaravelAccounting\\AccountingServiceProvider"
-                    ]
+                    ],
+                    "aliases": {
+                        "Accounting": "ESolution\\LaravelAccounting\\Facades\\Accounting"
+                    }
                 }
             },
             "autoload": {
                 "psr-4": {
                     "ESolution\\LaravelAccounting\\": "src/",
                     "ESolution\\LaravelAccounting\\Database\\Seeders\\": "database/seeders/",
-                    "ESolution\\LaravelAccounting\\Database\\Factories\\": "database/factories/",
-                    "ESolution\\LaravelAccounting\\Database\\Migrations\\": "database/migrations/accounting/"
+                    "ESolution\\LaravelAccounting\\Database\\Migrations\\": "database/migrations/accounting/",
+                    "ESolution\\LaravelAccounting\\Database\\Factories\\": "database/factories/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "ESolution\\LaravelAccounting\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "openapi": [
+                    "php tools/openapi.php"
+                ],
+                "openapi:check": [
+                    "php tools/openapi.php --check"
+                ],
+                "analyse": [
+                    "phpstan analyse --memory-limit=1G"
+                ]
+            },
             "license": [
                 "Apache-2.0"
             ],
@@ -1242,12 +1260,7 @@
                 }
             ],
             "description": "Enterprise-grade accounting engine for Laravel applications.",
-            "support": {
-                "issues": "https://github.com/elgiborsolution/laravel-accounting/issues",
-                "source": "https://github.com/elgiborsolution/laravel-accounting/tree/4.0.0"
-            },
-            "time": "2026-12-26T16:38:46+00:00",
-            "published-time": "2026-12-26T16:38:54+00:00"
+            "time": "2026-12-29T21:42:26+00:00"
         },
         {
             "name": "elgibor-solution/laravel-attachments",
@@ -12949,9 +12962,18 @@
             "published-time": "2025-11-17T20:04:52+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "elgibor-solution/laravel-accounting",
+            "version": "dev-next/5.0",
+            "alias": "5.0.0",
+            "alias_normalized": "5.0.0.0"
+        }
+    ],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "elgibor-solution/laravel-accounting": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

@@ -8,7 +8,9 @@ use ESolution\Inventory\DTO\LineData;
 use ESolution\Inventory\Services\InventoryManager;
 use ESolution\Inventory\Services\PostingEngine;
 use ESolution\LaravelAccounting\Database\Seeders\AccountingSeeder;
+use ESolution\LaravelAccounting\Exceptions\InvalidJournalLineException;
 use ESolution\LaravelAccounting\Models\JournalEntry;
+use ESolution\LaravelAccounting\Services\JournalService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Facade;
 use Tests\Concerns\InventoryFixtures;
@@ -23,6 +25,11 @@ class AccountingInventoryTest extends TestCase
         config(['inventory.accounting.enabled' => true]);
         $this->seed(AccountingSeeder::class);
         $this->artisan('inventory:accounting:validate')->assertSuccessful();
+
+        // accounting 5 reserves package source types: an app (or the inventory bridge) can never post as one
+        $this->expectException(InvalidJournalLineException::class);
+        app(JournalService::class)->journalByMapping(['service_code' => 'PURCHASE_CREDIT', 'source_type' => 'opening_balance', 'source_id' => '1',
+            'items' => [['mapping_key' => 'purchase_credit_inventory_d', 'amount' => 1], ['mapping_key' => 'purchase_credit_ap_k', 'amount' => 1]]]);
     }
 
     public function test_goods_receipt_in_non_base_uom_posts_balanced_journal_after_commit_then_reverses(): void
@@ -58,6 +65,9 @@ class AccountingInventoryTest extends TestCase
         $this->assertSame(0, bccomp((string) $sums->d, (string) $sums->c, 2), "unbalanced: {$sums->d} vs {$sums->c}");
         $this->assertSame(0, bccomp((string) $sums->d, '240000.20', 2), "journal total {$sums->d}");
 
+        // accounting 5: posting maintains acc_daily_balances, which balances and reports read
+        $this->assertSame(0, bccomp((string) DB::table('acc_daily_balances')->where('account_id', $this->roleAccount('persediaan'))->sum('debit'), '240000.20', 2));
+
         $ym = 'year='.now()->year.'&month='.now()->month;
         $bs = $this->as($accountant, 'GET', "api/accounting/reports/balance-sheet?$ym")->assertOk();
         $this->assertEqualsWithDelta(240000.20, (float) $bs->json('data.total_assets'), 0.001);
@@ -67,6 +77,10 @@ class AccountingInventoryTest extends TestCase
         $this->as($accountant, 'POST', "api/accounting/journals/{$j->id}/reverse", ['reason' => 'integration test'])
             ->assertCreated()->assertJsonPath('data.original_journal_id', (string) $j->id);
         $this->as($accountant, 'POST', "api/accounting/journals/{$j->id}/reverse", ['reason' => 'again'])->assertStatus(409);
+        // accounting 5: the reversed original gets status `reversed` (4.x left it `posted`)
+        $this->assertSame('reversed', DB::table('acc_journal_entries')->where('id', $j->id)->value('status'));
+        $this->as($accountant, 'GET', 'api/accounting/journals?status=reversed')->assertOk()->assertJsonFragment(['id' => (string) $j->id]);
+        $this->as($accountant, 'GET', 'api/accounting/journals?status=posted')->assertOk()->assertJsonMissing(['id' => (string) $j->id]);
 
         $tb = $this->as($accountant, 'GET', "api/accounting/reports/trial-balance?$ym")->assertOk();
         $this->assertEqualsWithDelta((float) $tb->json('data.total_assets'), (float) $tb->json('data.total_liabilities') + (float) $tb->json('data.total_equity'), 0.001);

@@ -20,7 +20,7 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
   | `elgibor-solution/laravel-attachments` | ^1.0 | private tenant-scoped files, signed downloads (disk `attachments`, Gate `attachments.view`) |
   | `elgibor-solution/laravel-documents` | ^1.0 | invoice / receipt / quotation / delivery note / PO to HTML, PDF (dompdf), ESC/POS |
   | `elgibor-solution/laravel-2fa` | ^2.3 | two-factor login challenge |
-  | `elgibor-solution/laravel-accounting` | ^4.0 | GL, journals, fiscal close |
+  | `elgibor-solution/laravel-accounting` | ^5.0 | GL (Buku Besar), Indonesian CoA templates + account roles, journals, tax (PPN/PPh, Coretax codes), SAK statements, period/year close; `accounting:install` / `accounting:doctor` |
   | `elgibor-solution/laravel-inventory` | ^4.5 | stock, costing, kits, transfers; accounting + approval bridges; opt-in auto-numbering (`inventory.numbering`) |
   | `e-solution/laravel-approval-flow` | ^2.1 | approval workflows (note the `e-solution` vendor): checklist, return for revision + resubmit, per-step permission, timeline `GET api/approval/subjects/{type}/{id}` |
   | `elgibor-solution/laravel-form-builder` | ^3.0.1 | data sources (MySQL/PostgreSQL only); 3.0.1 enforces each API Builder config's `permission` |
@@ -108,10 +108,19 @@ Requirements: PHP 8.3 or 8.4 with `bcmath`, `intl`, `gd`, `zip`, `pdo_sqlite` / 
 composer setup
 ```
 
-does `composer install`, copies `.env.example` to `.env` (if missing) and runs `php artisan app:setup`.
+does `composer install`, copies `.env.example` to `.env` (if missing) and runs `php artisan app:setup`
+(migrate, Passport client, `accounting:install`, permissions + menu + admin seed).
 Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters) in `.env` before it (or re-run `php artisan db:seed`
 afterwards) to get an admin user. Default database is SQLite (`database/database.sqlite`); for MySQL/PostgreSQL
 set `DB_*` in `.env` first. Note: laravel-form-builder data sources work on MySQL/PostgreSQL only.
+
+Accounting: `app:setup` runs `php artisan accounting:install --no-interaction`, which seeds the chart of accounts
+template chosen by `ACCOUNTING_COA_INDUSTRY` / `_ENTITY` / `_TIER` (default `dagang` / `pt` / `sak_ep`; set them in
+`.env` before the first setup), the account roles (Pemetaan Akun), services and tax codes (insert-missing, safe to
+re-run), syncs the `Accounting.*` permissions and runs `php artisan accounting:doctor` (setup fails when the doctor
+reports an error; warnings such as "cache store without tags" do not fail it). The first run publishes
+`config/accounting.php`; keep it only if you change values. Post through roles and services
+(`journalByMapping()`), never hard-coded account codes; see `vendor/elgibor-solution/laravel-accounting/docs/coa.md`.
 
 Then log in:
 
@@ -344,7 +353,7 @@ Use the command when you add a package back to an app, or to get fresh publish-o
 |---|---|---|
 | authentication | `authentication:install` | config, migrations; also sets up Passport, the `api` guard and the `User` traits (done here) |
 | 2fa | `2fa:install` | config |
-| accounting | `accounting:install` | config (then `db:seed --class="ESolution\LaravelAccounting\Database\Seeders\AccountingSeeder"`) |
+| accounting | `accounting:install` | config, then migrates, seeds the CoA template + roles + services + tax codes, syncs permissions and runs `accounting:doctor` (run by `app:setup`) |
 | inventory | `inventory:install` | config (then `inventory:validate-config`) |
 | approval-flow | `approval:install` | config (schedules: `routes/console.php`) |
 | form-builder | `datasources:install` | config, `app/Runtime/AppRuntimeVariableRegistry.php` if missing |
@@ -379,6 +388,21 @@ re-publishing it is safe.) A new major (or Laravel 13) is a deliberate change: r
 bump the constraint, and run the tests on all three databases (CI does).
 
 ### Apps started from an older version of this template
+
+**laravel-accounting 4 -> 5 (template of 2026-12-30):**
+
+1. `composer require elgibor-solution/laravel-accounting:^5.0 -W`, then `php artisan migrate` (non-destructive; one
+   migration backfills `acc_daily_balances` from every posted journal, and on MySQL/PostgreSQL the ledger triggers need
+   the TRIGGER privilege, else set `ACCOUNTING_DATABASE_GUARDS=false` first).
+2. A 4.x chart is not replaced: classify it and map the account roles with `php artisan accounting:coa:migrate
+   --map=vendor/elgibor-solution/laravel-accounting/database/seeders/data/coa/legacy-4x-map.csv --dry-run` (then
+   without `--dry-run`), then `php artisan accounting:install --no-interaction` (adds tax codes and `TAX_*` services)
+   until `php artisan accounting:doctor` reports no error.
+3. `php artisan authentication:sync-permissions` (new `Accounting.*` permissions), `composer test`.
+4. Behaviour to check (package `UPGRADE.md`): reversed journals get status `reversed`; reusing an idempotency key with
+   another payload is 409; `source_type` `YEAR_END_CLOSING` / `MANUAL_JOURNAL` / `OPENING_BALANCE` are reserved; new
+   messages are Indonesian by default (`ACCOUNTING_LOCALE=en`); tests that look up 4.x account codes (`1001`, `4001`,
+   ...) must use roles (`AccountRoleService::resolve('kas')`).
 
 **From the 2026-12-27 template (Phase E module generator, 2026-12-28):**
 

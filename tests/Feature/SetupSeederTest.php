@@ -6,6 +6,7 @@ use App\Models\User;
 use ElgiborSolution\Authentication\Models\MenuItem;
 use ElgiborSolution\Authentication\Models\Permission;
 use ElgiborSolution\Authentication\Models\Role;
+use ESolution\LaravelAccounting\Services\AccountRoleService;
 use Tests\TestCase;
 
 /** DatabaseSeeder (run by `composer setup` / `php artisan app:setup`): permissions, menu, Administrator role, admin user. */
@@ -54,6 +55,26 @@ class SetupSeederTest extends TestCase
         $_SERVER['ADMIN_PASSWORD'] = 'short';
         $this->expectExceptionMessage('at least 12 characters');
         $this->seed();
+    }
+
+    public function test_app_setup_installs_the_accounting_template_and_the_doctor_passes(): void
+    {
+        $_SERVER['ADMIN_EMAIL'] = $_SERVER['ADMIN_PASSWORD'] = '';
+        // accounting:install publishes config/accounting.php once; keep the repo free of it.
+        $published = config_path('accounting.php');
+        $existed = file_exists($published);
+        try {
+            $this->artisan('app:setup')->assertExitCode(0);
+            $this->artisan('app:setup')->assertExitCode(0); // idempotent re-run
+        } finally {
+            if (! $existed && file_exists($published)) {
+                unlink($published);
+            }
+        }
+
+        $this->assertSame([], app(AccountRoleService::class)->missingRequired());
+        $this->assertSame(1, \DB::table('acc_services')->where('service_code', 'STOCK_TRANSFER')->count());
+        $this->artisan('accounting:doctor')->assertExitCode(0);
     }
 
     public function test_app_setup_in_production_refuses_to_generate_app_key_or_passport_keys(): void

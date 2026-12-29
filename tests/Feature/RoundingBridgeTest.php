@@ -36,11 +36,12 @@ class RoundingBridgeTest extends TestCase
         $item = DB::table('inv_items')->insertGetId(['sku' => 'RND-AVG', 'name' => 'RND-AVG', 'item_type' => 'stock', 'item_category_id' => $cat,
             'base_uom_id' => $pcs, 'is_active' => true, 'costing_method' => 'moving_average'] + $now);
 
-        // Host-verified PURCHASE_RETURN gain/loss keys, as docs/ACCOUNTING_BRIDGE.md prescribes.
+        // Host-verified PURCHASE_RETURN gain/loss keys, as docs/ACCOUNTING_BRIDGE.md prescribes. accounting 5: the lines
+        // name an account role (no account_id), journalByMapping() books the role's account.
         $service = DB::table('acc_services')->where('service_code', 'PURCHASE_RETURN')->value('id');
-        foreach ([['purchase_return_gain_k', 'K', '4201'], ['purchase_return_loss_d', 'D', '5301']] as [$key, $pos, $code]) {
+        foreach ([['purchase_return_gain_k', 'K', 'pendapatan_lain_lain'], ['purchase_return_loss_d', 'D', 'penyesuaian_persediaan']] as [$key, $pos, $role]) {
             DB::table('acc_service_accounts')->updateOrInsert(['mapping_key' => $key], ['id' => (string) Str::uuid(), 'service_id' => $service,
-                'mapping_name' => $key, 'position' => $pos, 'account_id' => DB::table('acc_accounts')->where('code', $code)->value('id'),
+                'mapping_name' => $key, 'position' => $pos, 'account_id' => null, 'role_key' => $role,
                 'is_dynamic' => false, 'is_required' => false] + $now);
         }
         config([

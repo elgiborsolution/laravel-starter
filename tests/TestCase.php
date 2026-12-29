@@ -5,6 +5,7 @@ namespace Tests;
 use App\Models\User;
 use ElgiborSolution\Authentication\Models\Permission;
 use ElgiborSolution\Authentication\Models\Role;
+use ESolution\LaravelAccounting\Services\AccountRoleService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Artisan;
@@ -45,6 +46,12 @@ abstract class TestCase extends BaseTestCase
 
         // Real Passport personal access client (DB row), not Passport::actingAs().
         app(ClientRepository::class)->createPersonalAccessGrantClient('tests', 'users');
+    }
+
+    /** Account id mapped to a laravel-accounting 5 account role (`kas`, `persediaan`, ...; docs/coa.md of the package). */
+    protected function roleAccount(string $role): string
+    {
+        return app(AccountRoleService::class)->resolveOrFail($role);
     }
 
     protected function driver(): string
