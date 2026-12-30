@@ -13,7 +13,7 @@
         "php": "^8.3",
         "e-solution/laravel-approval-flow": "^2.1",
         "elgibor-solution/laravel-2fa": "^2.3",
-        "elgibor-solution/laravel-accounting": "^4.0",
+        "elgibor-solution/laravel-accounting": "^5.0",
         "elgibor-solution/laravel-attachments": "^1.0",
         "elgibor-solution/laravel-authentication": "^3.2",
         "elgibor-solution/laravel-botpress": "^3.0",

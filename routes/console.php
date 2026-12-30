@@ -64,5 +64,13 @@ Artisan::command('app:setup', function () {
         $this->info('Created Passport personal access client.');
     }
 
+    // laravel-accounting 5: CoA template (ACCOUNTING_COA_INDUSTRY / _ENTITY / _TIER), account roles, services, tax codes
+    // (insert-missing), permissions, then accounting:doctor; non-zero when the doctor finds errors.
+    if ($this->call('accounting:install', ['--no-interaction' => true]) !== 0) {
+        $this->error('accounting:install failed (see the accounting:doctor table above).');
+
+        return 1;
+    }
+
     return $this->call('db:seed', ['--force' => true]);
-})->purpose('APP_KEY (non-production only), Passport keys, migrate, personal access client, permissions + menu + admin seed');
+})->purpose('APP_KEY (non-production only), Passport keys, migrate, personal access client, accounting:install, permissions + menu + admin seed');

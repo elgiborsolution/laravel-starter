@@ -50,6 +50,12 @@ commands and events that exist there or in `vendor/<package>/src`.
   also return true for the user's own tenant) or, without the Gate, when it equals the user's
   `tenant_id` (`ELGIBOR_TENANT_USER_ATTRIBUTE`). Jobs, queued listeners and commands have no request user: wrap the
   work in `runAs($tenantId, fn () => ...)`. Never inject `TenantResolver` into a singleton.
+- Accounting (laravel-accounting 5): post through services and account roles (`journalByMapping()` with
+  `service_code` + `mapping_key`s, `Accounting::taxPosting()` for PPN/PPh), never by hard-coded account codes; look
+  accounts up by role (`app(AccountRoleService::class)->resolve('kas')`), see the package `docs/coa.md` / `docs/tax.md`.
+  Use your own `source_type` (never `YEAR_END_CLOSING`, `MANUAL_JOURNAL`, `OPENING_BALANCE`) and a stable
+  `idempotency_key` per business document. Corrections by `reverse()`, posted journals are immutable. After setup
+  or mapping changes run `php artisan accounting:doctor`.
 - Document numbers: `ElgiborSolution\Support\Numbering\Sequence::next('INV/{YEAR}/{MONTH}/{SEQ:4}', date: Carbon::parse($date))` inside
   the `DB::transaction` that saves the record (gapless, per tenant; jobs inside `runAs()`). Never `max()+1`, `count()+1`
   or a hand-made counter table. Inventory documents: enable `inventory.numbering.enabled` instead. Keep the transaction

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0ce20039986898ad90b4017718c76e56",
+    "content-hash": "b46dda724d2c0afed87f05762bb5bbf6",
     "packages": [
         {
             "name": "brick/math",
@@ -1187,16 +1187,16 @@
         },
         {
             "name": "elgibor-solution/laravel-accounting",
-            "version": "4.0.0",
+            "version": "5.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-accounting.git",
-                "reference": "fe3f3339a840ce1c8c0223dd155d658b4628a014"
+                "reference": "d51321e514a0807e6c61bf6df5cfa604416d55f5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-accounting/zipball/fe3f3339a840ce1c8c0223dd155d658b4628a014",
-                "reference": "fe3f3339a840ce1c8c0223dd155d658b4628a014",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-accounting/zipball/d51321e514a0807e6c61bf6df5cfa604416d55f5",
+                "reference": "d51321e514a0807e6c61bf6df5cfa604416d55f5",
                 "shasum": ""
             },
             "require": {
@@ -1244,10 +1244,10 @@
             "description": "Enterprise-grade accounting engine for Laravel applications.",
             "support": {
                 "issues": "https://github.com/elgiborsolution/laravel-accounting/issues",
-                "source": "https://github.com/elgiborsolution/laravel-accounting/tree/4.0.0"
+                "source": "https://github.com/elgiborsolution/laravel-accounting/tree/5.0.0"
             },
-            "time": "2026-12-26T16:38:46+00:00",
-            "published-time": "2026-12-26T16:38:54+00:00"
+            "time": "2026-12-30T02:59:41+00:00",
+            "published-time": "2026-12-30T02:59:58+00:00"
         },
         {
             "name": "elgibor-solution/laravel-attachments",

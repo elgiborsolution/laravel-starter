@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use ESolution\Inventory\Bridges\ExternalApprovalBridge;
 use ESolution\Inventory\Contracts\AccountingBridge;
 use ESolution\Inventory\Contracts\ApprovalBridge;
 use ESolution\Inventory\DTO\DocumentData;
@@ -9,6 +10,8 @@ use ESolution\Inventory\DTO\LineData;
 use ESolution\Inventory\DTO\ReversalRequest;
 use ESolution\Inventory\DTO\TransferData;
 use ESolution\Inventory\Facades\Inventory;
+use ESolution\Inventory\InventoryServiceProvider;
+use ESolution\Inventory\Models\Batch;
 use ESolution\Inventory\Services\InventoryManager;
 use ESolution\Inventory\Services\PostingEngine;
 use ESolution\Inventory\Services\TransferReversalService;
@@ -37,19 +40,18 @@ class TransferReversalBridgesTest extends TestCase
             'item_category_id' => $cat, 'base_uom_id' => $pcs, 'is_active' => true] + $now);
         [$a, $b, $kit] = [$item('RA', 'stock'), $item('RB', 'stock'), $item('RKIT', 'kit')];
 
-        // Host setup per docs/TRANSFER_REVERSAL.md: STOCK_TRANSFER dynamic mapping keys + a second inventory account.
-        $invCat = DB::table('acc_accounts')->where('code', '1201')->value('category_id');
+        // Host setup per docs/TRANSFER_REVERSAL.md: STOCK_TRANSFER dynamic mapping keys (seeded so by accounting 5) +
+        // a second inventory account (a sibling of the `persediaan` role's account, same classification).
+        $inventory = $this->roleAccount('persediaan');
         $branch = (string) Str::uuid();
-        DB::table('acc_accounts')->insert(['id' => $branch, 'category_id' => $invCat, 'code' => '1210B', 'name' => 'Inventory - branch'] + $now);
-        $service = DB::table('acc_services')->where('service_code', 'STOCK_TRANSFER')->value('id');
-        $this->assertNotNull($service, 'accounting seeder has no STOCK_TRANSFER service');
-        foreach ([['stock_transfer_inventory_d', 'D'], ['stock_transfer_inventory_k', 'K']] as [$key, $pos]) {
-            DB::table('acc_service_accounts')->updateOrInsert(['mapping_key' => $key], ['id' => (string) Str::uuid(), 'service_id' => $service,
-                'mapping_name' => $key, 'position' => $pos, 'account_id' => null, 'is_dynamic' => true] + $now);
-        }
+        DB::table('acc_accounts')->insert(['id' => $branch, 'code' => '110399', 'name' => 'Persediaan - cabang', 'template_key' => null] + $now
+            + (array) DB::table('acc_accounts')->where('id', $inventory)->first());
+        $this->assertSame([true, true], DB::table('acc_service_accounts')
+            ->whereIn('mapping_key', ['stock_transfer_inventory_d', 'stock_transfer_inventory_k'])->pluck('is_dynamic')->map(fn ($v) => (bool) $v)->all(),
+            'accounting seeder has no dynamic STOCK_TRANSFER lines');
         config([
             'inventory.accounting.enabled' => true,
-            'inventory.accounting.warehouse_inventory_accounts' => [$wh1 => (string) DB::table('acc_accounts')->where('code', '1201')->value('id'), $wh2 => $branch],
+            'inventory.accounting.warehouse_inventory_accounts' => [$wh1 => $inventory, $wh2 => $branch],
             'inventory.accounting.document_mapping_keys.warehouse_transfer' => ['inventory_debit' => 'stock_transfer_inventory_d', 'inventory_credit' => 'stock_transfer_inventory_k'],
         ]);
         foreach ([AccountingBridge::class, ApprovalBridge::class, PostingEngine::class, InventoryManager::class, TransferReversalService::class] as $c) {
@@ -78,7 +80,7 @@ class TransferReversalBridgesTest extends TestCase
     public function test_kit_transfer_between_inventory_accounts_posts_one_balanced_journal(): void
     {
         $m = $this->m;
-        $this->assertInstanceOf(\ESolution\Inventory\Bridges\ExternalApprovalBridge::class, app(ApprovalBridge::class), 'approval-flow bridge active');
+        $this->assertInstanceOf(ExternalApprovalBridge::class, app(ApprovalBridge::class), 'approval-flow bridge active');
 
         $doc = Inventory::transfer(new TransferData($m['wh1'], $m['wh2'], now()->toDateString(), 'TR-KIT-ACC', [new LineData($m['kit'], $m['pcs'], $m['wh1'], 3)]))->refresh();
 
@@ -101,7 +103,7 @@ class TransferReversalBridgesTest extends TestCase
     public function test_transfer_within_one_inventory_account_posts_no_journal(): void
     {
         $m = $this->m;
-        config(['inventory.accounting.warehouse_inventory_accounts' => ['default' => (string) DB::table('acc_accounts')->where('code', '1201')->value('id')]]);
+        config(['inventory.accounting.warehouse_inventory_accounts' => ['default' => $this->roleAccount('persediaan')]]);
         $before = JournalEntry::count();
 
         $doc = Inventory::transfer(new TransferData($m['wh1'], $m['wh2'], now()->toDateString(), 'TR-SAME', [new LineData($m['kit'], $m['pcs'], $m['wh1'], 1)]))->refresh();
@@ -151,7 +153,7 @@ class TransferReversalBridgesTest extends TestCase
         unset($map['warehouse_transfer']);
         config(['inventory.accounting.service_code_map' => $map]);
         // re-run the provider's boot-time default merge, as a fresh boot with that config file would
-        (fn () => $this->mergeNestedDefaults())->call(app()->getProvider(\ESolution\Inventory\InventoryServiceProvider::class));
+        (fn () => $this->mergeNestedDefaults())->call(app()->getProvider(InventoryServiceProvider::class));
 
         $doc = Inventory::transfer(new TransferData($m['wh1'], $m['wh2'], now()->toDateString(), 'TR-OLDCFG', [new LineData($m['a'], $m['pcs'], $m['wh1'], 1)]))->refresh();
         $this->assertCount(1, $this->journalsFor($doc));
@@ -165,8 +167,8 @@ class TransferReversalBridgesTest extends TestCase
         $avg = DB::table('inv_items')->insertGetId(['sku' => 'RAVGB', 'name' => 'RAVGB', 'item_type' => 'stock', 'item_category_id' => $cat,
             'base_uom_id' => $m['pcs'], 'is_active' => true, 'costing_method' => 'moving_average',
             'tracking' => json_encode(['batch_required_on_receipt' => true])] + $now);
-        $bA = \ESolution\Inventory\Models\Batch::create(['item_id' => $avg, 'batch_no' => 'MA-A', 'expires_at' => now()->addYear()->toDateString()]);
-        $bB = \ESolution\Inventory\Models\Batch::create(['item_id' => $avg, 'batch_no' => 'MA-B', 'expires_at' => now()->addYear()->toDateString()]);
+        $bA = Batch::create(['item_id' => $avg, 'batch_no' => 'MA-A', 'expires_at' => now()->addYear()->toDateString()]);
+        $bB = Batch::create(['item_id' => $avg, 'batch_no' => 'MA-B', 'expires_at' => now()->addYear()->toDateString()]);
         // pool avg = 300.01 / 6 = 50.0016666.. (non-terminating)
         Inventory::post(new DocumentData(type: 'purchase_receipt', organizationId: $m['wh1'], trxDate: now()->toDateString(), externalId: 'GR-MAB',
             lines: [new LineData($avg, $m['pcs'], $m['wh1'], 3, totalCost: '100.00', batchId: $bA->id),

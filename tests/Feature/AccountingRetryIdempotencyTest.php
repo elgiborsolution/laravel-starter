@@ -45,9 +45,10 @@ class AccountingRetryIdempotencyTest extends TestCase
         $m = $this->inventoryMasterData();
         $this->actingAs($this->userWith([]));
 
-        // Break the mapping so the after-commit journal fails once.
-        $acct = DB::table('acc_service_accounts')->where('mapping_key', 'purchase_credit_inventory_d')->value('account_id');
-        DB::table('acc_service_accounts')->where('mapping_key', 'purchase_credit_inventory_d')->update(['account_id' => null]);
+        // Break the mapping so the after-commit journal fails once (accounting 5: a line without account_id falls back
+        // to its account role, so clear both).
+        $line = DB::table('acc_service_accounts')->where('mapping_key', 'purchase_credit_inventory_d')->first(['account_id', 'role_key']);
+        DB::table('acc_service_accounts')->where('mapping_key', 'purchase_credit_inventory_d')->update(['account_id' => null, 'role_key' => null]);
 
         $doc = app(InventoryManager::class)->post(new DocumentData(
             type: 'purchase_receipt', organizationId: $m['org'], trxDate: now()->toDateString(), externalId: 'GR-RETRY-1',
@@ -64,7 +65,7 @@ class AccountingRetryIdempotencyTest extends TestCase
         Artisan::call('inventory:accounting:sync', ['--list' => true]);
         $this->assertStringContainsString('GR-RETRY-1', Artisan::output().json_encode(Document::whereNull('accounting_journal_id')->pluck('external_id')));
 
-        DB::table('acc_service_accounts')->where('mapping_key', 'purchase_credit_inventory_d')->update(['account_id' => $acct]);
+        DB::table('acc_service_accounts')->where('mapping_key', 'purchase_credit_inventory_d')->update((array) $line);
         $this->assertSame(0, Artisan::call('inventory:accounting:sync'), Artisan::output());
         $this->assertSame(0, Artisan::call('inventory:accounting:sync'), Artisan::output());
 
