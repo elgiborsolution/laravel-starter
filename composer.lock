@@ -1191,12 +1191,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/elgiborsolution/laravel-accounting",
-                "reference": "96b14569e6dea4ca23e8c97f7fa5add06d964fe2"
+                "reference": "af1f8f5eaa7fba6d14a9bc95712d6a419c00b85f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elgiborsolution/laravel-accounting/zipball/96b14569e6dea4ca23e8c97f7fa5add06d964fe2",
-                "reference": "96b14569e6dea4ca23e8c97f7fa5add06d964fe2",
+                "url": "https://api.github.com/repos/elgiborsolution/laravel-accounting/zipball/af1f8f5eaa7fba6d14a9bc95712d6a419c00b85f",
+                "reference": "af1f8f5eaa7fba6d14a9bc95712d6a419c00b85f",
                 "shasum": ""
             },
             "require": {
@@ -1260,7 +1260,7 @@
                 }
             ],
             "description": "Enterprise-grade accounting engine for Laravel applications.",
-            "time": "2026-12-29T21:42:26+00:00"
+            "time": "2026-12-30T00:18:01+00:00"
         },
         {
             "name": "elgibor-solution/laravel-attachments",
