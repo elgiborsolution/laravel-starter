@@ -20,8 +20,8 @@ SQLite, MySQL 8.4 and PostgreSQL 16, so a new app starts green and you delete wh
   | `elgibor-solution/laravel-attachments` | ^1.0 | private tenant-scoped files, signed downloads (disk `attachments`, Gate `attachments.view`) |
   | `elgibor-solution/laravel-documents` | ^1.0 | invoice / receipt / quotation / delivery note / PO to HTML, PDF (dompdf), ESC/POS |
   | `elgibor-solution/laravel-2fa` | ^2.3 | two-factor login challenge |
-  | `elgibor-solution/laravel-accounting` | ^5.0 | GL (Buku Besar), Indonesian CoA templates + account roles, journals, tax (PPN/PPh, Coretax codes), SAK statements, period/year close; `accounting:install` / `accounting:doctor` |
-  | `elgibor-solution/laravel-inventory` | ^4.5 | stock, costing, kits, transfers; accounting + approval bridges; opt-in auto-numbering (`inventory.numbering`) |
+  | `elgibor-solution/laravel-accounting` | ^5.3 | GL (Buku Besar), Indonesian CoA templates + account roles, journals, tax (PPN/PPh, Coretax codes), SAK statements, period/year close, AR/AP subledger, bank reconciliation (reopen), fixed assets, budgets, FX, closing runs, combined reports; `accounting:install` / `accounting:doctor` |
+  | `elgibor-solution/laravel-inventory` | ^4.6 | stock, costing, kits, transfers; accounting + approval bridges; opt-in auto-numbering (`inventory.numbering`) |
   | `e-solution/laravel-approval-flow` | ^2.1 | approval workflows (note the `e-solution` vendor): checklist, return for revision + resubmit, per-step permission, timeline `GET api/approval/subjects/{type}/{id}` |
   | `elgibor-solution/laravel-form-builder` | ^3.0.1 | data sources (MySQL/PostgreSQL only); 3.0.1 enforces each API Builder config's `permission` |
   | `elgibor-solution/laravel-report-builder` | ^3.0 | reports, exports (`maatwebsite/excel` installed for xlsx) |
@@ -119,7 +119,10 @@ template chosen by `ACCOUNTING_COA_INDUSTRY` / `_ENTITY` / `_TIER` (default `dag
 `.env` before the first setup), the account roles (Pemetaan Akun), services and tax codes (insert-missing, safe to
 re-run), syncs the `Accounting.*` permissions and runs `php artisan accounting:doctor` (setup fails when the doctor
 reports an error; warnings such as "cache store without tags" do not fail it). The first run publishes
-`config/accounting.php`; keep it only if you change values. Post through roles and services
+`config/accounting.php`; keep it only if you change values (its `permissions` block replaces the package's as a
+whole, so re-copy it after each accounting upgrade). `--chart=template` is the default; an app that brings its own
+chart runs `php artisan accounting:install --chart=none` instead, then `accounting:coa:import`, `accounting:roles:map`
+and `accounting:doctor` (package `docs/coa.md`). Post through roles and services
 (`journalByMapping()`), never hard-coded account codes; see `vendor/elgibor-solution/laravel-accounting/docs/coa.md`.
 
 Then log in:
@@ -403,6 +406,21 @@ bump the constraint, and run the tests on all three databases (CI does).
    another payload is 409; `source_type` `YEAR_END_CLOSING` / `MANUAL_JOURNAL` / `OPENING_BALANCE` are reserved; new
    messages are Indonesian by default (`ACCOUNTING_LOCALE=en`); tests that look up 4.x account codes (`1001`, `4001`,
    ...) must use roles (`AccountRoleService::resolve('kas')`).
+
+**laravel-accounting 5.0 -> 5.3 (template of 2026-12-31):** no PHP API or route break.
+
+1. `composer require elgibor-solution/laravel-accounting:^5.3 elgibor-solution/laravel-inventory:^4.6 -W`.
+2. `php artisan migrate` (stancl: also `tenants:migrate`): 5.1 subledger / bank reconciliation / fixed assets /
+   budgets / exchange-rate tables, 5.2 `acc_period_reopen_histories` and `acc_closing_runs` (central), 5.3
+   `acc_bank_reconciliation_reopen_histories`. All rerun-safe.
+3. `php artisan accounting:install --no-interaction`: adds the 5.1 FX template accounts and roles, syncs the new
+   permissions and backfills AR/AP open items (up to 5000 journals; above that run
+   `php artisan accounting:open-items:backfill` off-hours).
+4. A published `config/accounting.php` keeps its `permissions` block as a whole: copy the new keys from the package
+   config (`receivables`, `payables`, `open_items`, `bank_reconciliations` incl. `reopen`, `fixed_assets`, `budgets`,
+   `exchange_rates`, `fx`, `closing_runs`, `consolidated_reports`) or those routes deny. Multi-tenant apps set
+   `exports.tenants` and `consolidation.tenants` (package `UPGRADE.md`).
+5. `FX_REVALUATION` / `FX_REVALUATION_REVERSAL` are now reserved `source_type`s; `composer test`.
 
 **From the 2026-12-27 template (Phase E module generator, 2026-12-28):**
 
